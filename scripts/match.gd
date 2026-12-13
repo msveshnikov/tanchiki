@@ -159,6 +159,12 @@ func ai(u,dt):
 	u.angle=rotate_toward(u.angle,move,dt*TURN[u.kind])
 	drive(u,gas,dt)
 	if d<59 and abs(angle_difference(u.aim,aim))<.09 and u.cool<=0:
+		# Bots do not pour shells into solid walls; they only shoot through cover
+		# that one or two more hits will bring down.
+		var wall=barrier(u.pos,units[u.enemy].pos)
+		if wall>=0 and props[wall].hp>70:
+			u.cool=rng.randf_range(.2,.4)
+			return
 		shoot(u)
 		u.cool+=rng.randf_range(.95,1.85)
 

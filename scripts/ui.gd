@@ -128,19 +128,20 @@ func matchmaking():
 		button("menu",loc("В МЕНЮ"),728,498,266,62)
 
 func paused():
-	button("lang","ENGLISH" if w.russian else "РУССКИЙ",1224,38,172,54)
 	box(-position.x,-position.y,1440+2*position.x,810+2*position.y,Color("051118a1"))
+	button("lang","ENGLISH" if w.russian else "РУССКИЙ",1224,38,172,54)
 	box(365,82,710,646,PLATE)
 	box(365,82,710,4,GOLD)
 	txt(loc("Матч продолжается" if w.net else "ПАУЗА"),412,161,39 if w.net else 49,CREAM,0,true)
 	txt(loc("УПРАВЛЕНИЕ"),413,215,16,GOLD,0,true)
-	for i in 6:
-		if w.touch:
+	if w.touch:
+		for i in 6:
 			txt([loc("Джойстик"),loc("Свайп"),loc("Огонь"),loc("Зум"),loc("Пауза"),loc("Навык")][i],413,255+i*41,18,CYAN,0,true)
-			txt([loc("Ход и поворот"),loc("Обзор и прицел"),loc("Удерживайте"),loc("Приближение"),loc("В левом углу"),loc("Кнопка над зумом")][i],579,255+i*41,18)
-		else:
-			txt(["W S  /  A D",loc("Мышь"),loc("ЛКМ  /  Пробел"),loc("ПКМ"),"C","E"][i],413,255+i*41,18,CYAN,0,true)
-			txt([loc("Ход и поворот"),loc("Обзор и прицел"),loc("Выстрел"),loc("Приближение"),loc("Камера по курсу"),loc("Навык машины")][i],579,255+i*41,18)
+			txt([loc("Ход по камере"),loc("Обзор и прицел"),loc("Удерживайте"),loc("Приближение"),loc("В левом углу"),loc("Кнопка над зумом")][i],579,255+i*41,18)
+	else:
+		for i in 7:
+			txt(["W  /  S","A  /  D",loc("Мышь"),loc("ЛКМ  /  Пробел"),loc("ПКМ"),"C","E"][i],413,252+i*37,18,CYAN,0,true)
+			txt([loc("Ход по камере"),loc("Поворот с камерой"),loc("Обзор и прицел"),loc("Выстрел"),loc("Приближение"),loc("Камера по курсу"),loc("Навык машины")][i],579,252+i*37,18)
 	button("music",loc("Музыка   ")+(loc("Вкл") if w.sound.songs else loc("Выкл")),784,212,243,50)
 	button("sound",loc("Эффекты   ")+(loc("Выкл") if w.sound.muted else loc("Вкл")),784,273,243,50)
 	button("quality",loc("Графика   ")+(loc("Низкая") if w.low else loc("Высокая")),784,334,243,50)
@@ -169,8 +170,10 @@ func hud():
 	var s=w.sim
 	var u=s.units[s.human]
 	if w.red>0:
-		var c=Color(1,.13,.06,w.red)
-		draw_rect(Rect2(-position,size+2*position),c,false,27)
+		# A soft vignette: stacked thin frames that fade towards the centre.
+		var full=Rect2(-position,size+2*position)
+		for i in 8:
+			draw_rect(full.grow(-i*7-3.5),Color(1,.13,.06,w.red*.42*(1-i/8.)),false,7)
 	var inside=-1
 	for i in 3:
 		var z=s.zones[i]
@@ -186,7 +189,7 @@ func hud():
 		txt(z.label,loc.x,loc.y+7,20,col,1,true)
 	for e in s.units:
 		if e.id==u.id or e.hp<=0: continue
-		var point=w.xyz(e.pos,3.8)
+		var point=w.xyz(w.pose(e)[0],3.8)
 		if w.cam.is_position_behind(point): continue
 		if s.barrier(u.pos,e.pos)!=-1: continue
 		var pt=w.cam.unproject_position(point)-position
@@ -239,7 +242,8 @@ func hud():
 		txt(loc("%.1f с")%eta if eta>0 else loc("ГОТОВ"),325,642,18,accent,2,true)
 	var distance=32.
 	if s.target>=0: distance=u.pos.distance_to(s.units[s.target].pos)
-	var aim=w.xyz(u.pos+s.fwd(u.aim)*distance,1.65)
+	var at=w.pose(u)
+	var aim=w.xyz(at[0]+s.fwd(at[2])*distance,1.65)
 	var p=w.cam.unproject_position(aim)-position if not w.cam.is_position_behind(aim) else Vector2(720,350)
 	if abs(angle_difference(u.aim,w.look))>.38: p=Vector2(720,350)
 	var color=RED if s.target>=0 else Color.WHITE
@@ -279,7 +283,7 @@ func hud():
 		if s.clock<8: txt(loc("Проведите пальцем для обзора"),720,761,23,CREAM,1,true,true)
 		draw_set_transform(Vector2(edge.x,-536-edge.y))
 	elif s.clock<14:
-		txt(loc("WASD   Ход      Мышь   Обзор      ЛКМ   Огонь      ПКМ   Зум      Esc   Пауза"),753,769,17,CREAM,1,true,true)
+		txt(loc("W S   Ход по камере     A D   Поворот     Мышь   Обзор     ЛКМ   Огонь     ПКМ   Зум     Esc   Пауза"),753,769,17,CREAM,1,true,true)
 	var ctr=Vector2(1299,669)
 	box(1187,557,224,224,PLATE)
 	draw_rect(Rect2(1187,557,224,224),Color("becdcd99"),false,1)
@@ -299,9 +303,13 @@ func hud():
 		if e.hp<=0: continue
 		var pos=ctr+e.pos*1.45
 		if e.id==u.id:
-			var dir=s.fwd(w.look)
+			# View cone, then the hull with a notch at its front.
+			var view=s.fwd(w.look)
+			draw_colored_polygon(PackedVector2Array([pos,pos+view.rotated(.42)*30,pos+view.rotated(-.42)*30]),Color(1,1,1,.16))
+			var dir=s.fwd(e.angle)
 			var side=dir.orthogonal()
-			draw_colored_polygon(PackedVector2Array([pos+dir*11,pos-dir*6+side*7,pos-dir*6-side*7]),Color.WHITE)
+			draw_colored_polygon(PackedVector2Array([pos+dir*10,pos+dir*4+side*6,pos-dir*7+side*6,pos-dir*7-side*6,pos+dir*4-side*6]),Color.WHITE)
+			draw_line(pos,pos+s.fwd(e.aim)*14,INK,2,true)
 		else:
 			if s.duel and e.id==5-s.human: draw_arc(pos,8,0,TAU,20,GOLD,2,true)
 			draw_circle(pos,5,CYAN if e.team==0 else RED)

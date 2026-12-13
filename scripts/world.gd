@@ -33,6 +33,7 @@ var look = PI
 var pitch = 0.0
 var zoom = false
 var shake = 0.0
+var shield_mat: StandardMaterial3D
 var kick=0.
 var damage=0
 var rings=[]
@@ -43,6 +44,9 @@ var message_t = 0.0
 var feed = []
 var clock = 0.0
 var accumulator = 0.0
+# Poses before the last fixed step, so frames between steps are interpolated.
+var before = []
+var blend = 1.0
 var dust = 0.0
 var anim
 var low = false
@@ -175,7 +179,8 @@ func quality():
 	env.glow_enabled=not low and not portable
 	sun.directional_shadow_max_distance=52 if low else 115
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if low else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	get_viewport().msaa_3d=Viewport.MSAA_DISABLED if low or portable else Viewport.MSAA_2X
+	# MSAA stays off on Android: Mali drivers leaked or crashed with it under Godot 4.7.
+	get_viewport().msaa_3d=Viewport.MSAA_DISABLED if low or OS.get_name()=="Android" else Viewport.MSAA_2X
 	get_viewport().scaling_3d_scale=.74 if low else 1.0
 
 func xyz(p,h=0.0): return Vector3(p.x,h,p.y)
@@ -256,7 +261,27 @@ func vehicle(u):
 	shade.position.y=.045
 	shade.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	obj.add_child(shade)
-	return {kind=u.kind,team=u.team,body=obj,head=turret,tip=tip,wheels=wheels,recoil=0.,home=turret.position if turret else Vector3.ZERO}
+	# Shows the respawn protection and the Monolith shield on the tank itself.
+	var bubble = MeshInstance3D.new()
+	var sphere = SphereMesh.new()
+	sphere.radius=3.3
+	sphere.height=4.6
+	sphere.radial_segments=24
+	sphere.rings=10
+	bubble.mesh=sphere
+	if not shield_mat:
+		shield_mat=StandardMaterial3D.new()
+		shield_mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		shield_mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+		shield_mat.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
+		shield_mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+		shield_mat.albedo_color=Color(.33,.85,.95,.2)
+	bubble.material_override=shield_mat
+	bubble.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bubble.position.y=1.3
+	bubble.visible=false
+	obj.add_child(bubble)
+	return {kind=u.kind,team=u.team,body=obj,head=turret,tip=tip,wheels=wheels,bubble=bubble,recoil=0.,home=turret.position if turret else Vector3.ZERO}
 
 func update_title():
 	get_window().title="Танчики — Янтарная долина" if russian else "Tanchiki — Amber Valley"
@@ -295,12 +320,25 @@ func network_step(dt):
 		if net.countdown<=0:
 			accumulator+=dt*(probe.speed if online_test else 1.)
 			while accumulator>=1./60. and sim.winner==-1:
-				sim.step(1./60.,cmd,false,net.take_controls())
+				advance(cmd,false,net.take_controls())
 				accumulator-=1./60.
+			blend=clampf(accumulator*60.,0.,1.)
 		net.publish(sim)
 	else:
 		net.send_controls(cmd)
 		net.playback(sim,dt,look)
+
+func advance(cmd,auto=false,remote=null):
+	before=sim.units.map(func(u): return [u.pos,u.angle,u.aim])
+	sim.step(1./60.,cmd,auto,remote)
+
+# Where a unit is drawn this frame: between its last two fixed steps.
+func pose(u) -> Array:
+	if before.size()==sim.units.size() and blend<1. and u.hp>0:
+		var b=before[u.id]
+		if b[0].distance_squared_to(u.pos)<16.:
+			return [b[0].lerp(u.pos,blend),lerp_angle(b[1],u.angle,blend),lerp_angle(b[2],u.aim,blend)]
+	return [u.pos,u.angle,u.aim]
 
 func replay():
 	if net: quick()
@@ -366,6 +404,8 @@ func reset_world():
 	zoom=false
 	pitch=0.
 	accumulator=0.
+	before.clear()
+	blend=1.
 	look=sim.units[sim.human].heading
 	cam.h_offset=0.
 	cam.v_offset=0.
@@ -500,12 +540,38 @@ func action(key):
 
 func key_down(a,b): return Input.is_physical_key_pressed(a) or Input.is_physical_key_pressed(b)
 
+# Driving is camera-relative. Forward turns the hull towards the view and
+# drives there, back reverses (keeping the front towards the view), and
+# left/right steer the hull and swing the camera with it. The result is still
+# plain gas/turn, so the simulation and the network protocol are unchanged.
+const STEER_RATE = .92
+
+func drive_input() -> Vector2:
+	var forward=float(key_down(KEY_W,KEY_UP))-float(key_down(KEY_S,KEY_DOWN))
+	var steer=float(key_down(KEY_A,KEY_LEFT))-float(key_down(KEY_D,KEY_RIGHT))
+	if abs(stick.y)>.13: forward=clampf(-stick.y*1.25,-1,1)
+	if abs(stick.x)>.15: steer=clampf(-stick.x*1.2,-1,1)
+	return Vector2(steer,forward)
+
+func steer_camera(dt):
+	var u=sim.units[sim.human]
+	if u.hp<=0: return
+	look+=drive_input().x*MatchSim.TURN[u.kind]*STEER_RATE*dt
+
 func controls():
 	zoom=Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) or fingers.values().has("zoom")
-	var gas = float(key_down(KEY_W,KEY_UP))-.73*float(key_down(KEY_S,KEY_DOWN))
-	var turn = float(key_down(KEY_A,KEY_LEFT))-float(key_down(KEY_D,KEY_RIGHT))
-	if abs(stick.y)>.13: gas=-stick.y if stick.y<0 else -stick.y*.73
-	if abs(stick.x)>.15: turn=-stick.x
+	var u=sim.units[sim.human]
+	var input=drive_input()
+	var forward=input.y
+	var turn=input.x*STEER_RATE
+	var gas=0.
+	if forward!=0:
+		var diff=angle_difference(u.angle,look)
+		# The guest sees its own hull a round trip late, so it steers more gently.
+		var gain=1.6 if net and not net.host else 3.2
+		if forward>0 or abs(diff)<1.75: turn=clampf(turn+diff*gain,-1,1)
+		if forward>0: gas=forward*clampf(cos(diff)*1.35,0,1)
+		else: gas=forward*.73
 	return {skill=fingers.values().has("skill") or Input.is_physical_key_pressed(KEY_E),gas=gas,turn=turn,look=look,fire=fingers.values().has("fire") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_key_pressed(KEY_SPACE)}
 
 func notify(s,t):
@@ -630,15 +696,19 @@ func sync_cars(dt):
 		var body=c.body
 		body.visible=u.hp>0
 		if u.hp<=0: continue
-		body.position=xyz(u.pos)
-		body.rotation.y=u.angle
-		body.rotation.x=.009*sin(clock*19)*abs(u.speed)*.1-c.recoil*.11*cos(u.aim-u.angle)
-		body.rotation.z=c.recoil*.09*sin(u.aim-u.angle)
+		var at=pose(u)
+		var turret=at[2]-at[1]
+		body.position=xyz(at[0])
+		body.rotation.y=at[1]
+		body.rotation.x=.009*sin(clock*19)*abs(u.speed)*.1-c.recoil*.11*cos(turret)
+		body.rotation.z=c.recoil*.09*sin(turret)
 		c.recoil=move_toward(c.recoil,0.,dt*1.65)
 		if c.head:
-			c.head.rotation.y=u.aim-u.angle
-			c.head.position=c.home-xyz(sim.fwd(u.aim-u.angle))*c.recoil
+			c.head.rotation.y=turret
+			c.head.position=c.home-xyz(sim.fwd(turret))*c.recoil
 		for wheel in c.wheels: wheel.rotate_x(u.speed*dt/.4)
+		c.bubble.visible=u.guard>0 or (u.active>0 and u.kind==2)
+		if c.bubble.visible: c.bubble.scale=Vector3.ONE*(1.+.035*sin(clock*9.+u.id))
 		if dust<=0 and abs(u.speed)>3 and cam.position.distance_to(body.position)<50:
 			fx.smoke(body.position-body.basis.z*1.95+body.basis.x*[-1.28,1.28].pick_random()+Vector3.UP*.15,.38)
 		if dust<=0 and u.hp<MatchSim.HEALTH[u.kind]*.27:
@@ -655,7 +725,7 @@ func camera(dt,snap=false):
 		return
 	var u = sim.units[sim.human]
 	var dir = xyz(sim.fwd(look))
-	var pos = xyz(u.pos)
+	var pos = xyz(pose(u)[0])
 	cam.fov=lerpf(cam.fov,43. if zoom else 62.,1. if snap else 1-exp(-11*dt))
 	var dist=(6.9 if zoom else 10.1)+kick
 	cam.position=pos-dir*dist+Vector3.UP*((4.2 if zoom else 5.85)+pitch)
@@ -680,6 +750,7 @@ func _process(dt):
 	sound.update(state=="play",minf(1,abs(sim.units[sim.human].speed)/12))
 	if test or tour: testing()
 	if online_test: probe.tick(self)
+	if state=="play" and not (test or tour or online_test): steer_camera(dt)
 	if net: network_step(dt)
 	if state=="pause" and not net: return
 	if anim: anim.rotate_z(dt*.19)
@@ -696,8 +767,9 @@ func _process(dt):
 		if test or tour: input={gas=1.,turn=0.,look=look,fire=true}
 		if not net: accumulator+=dt if not (test or tour) else (1./12. if frame<100 else (.94 if test else .1))
 		while not net and accumulator>=1./60. and sim.winner==-1:
-			sim.step(1./60.,input,test and frame>70)
+			advance(input,test and frame>70)
 			accumulator-=1./60.
+		if not net: blend=clampf(accumulator*60.,0.,1.)
 		if test and frame>70:
 			look=sim.units[sim.human].aim
 			sim.target=sim.lock_on(sim.units[sim.human],look)
