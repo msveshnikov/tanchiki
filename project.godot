@@ -1,7 +1,7 @@
 config_version=5
 [application]
 config/name="Танчики — Янтарная долина"
-config/version="1.2.1"
+config/version="1.2.2"
 config/quit_on_go_back=false
 config/icon="res://assets/valley.png"
 run/main_scene="res://main.tscn"

@@ -53,6 +53,10 @@ var low = false
 var sensitivity = 1.0
 var test = false
 var tour = false
+# --boom: destroys a house and a tank in front of a fixed camera and takes shots over time.
+var boom = false
+var boom_t = -1.
+var boom_shots = []
 var frame = 0
 var launched = 0
 var won = 0
@@ -61,6 +65,12 @@ var log_file
 var out = ""
 var sections = {}
 var collapses = {}
+# Houses that already caught fire from damage.
+var burning = {}
+var anim_prop = -1
+const STONE = ["b49b78","9a8266","7d6a55","c4ad8b","5f5246","3d342d"]
+const TIMBER = ["6a4128","4f321f","35261c"]
+const TILES = ["9a432e","7c3526","a8563a","4a3328"]
 var meter = 0
 var smoke_tick=0.
 var free_cam = false
@@ -87,6 +97,8 @@ func _ready():
 		get_window().content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND
 	test=args.has("--autotest")
 	tour=args.has("--tour")
+	boom=args.has("--boom")
+	if boom: tour=true
 	online_test=args.has("--net-test")
 	if online_test:
 		queue_name="test-local"
@@ -200,7 +212,9 @@ func build():
 			sections[props.size()-1]=[]
 			for part in obj.find_children("*","MeshInstance3D",true,false):
 				sections[props.size()-1].append([part,part.transform])
-		if it.asset=="mill": anim=obj.find_child("ANIM_Sails*",true,false)
+		if it.asset=="mill":
+			anim=obj.find_child("ANIM_Sails*",true,false)
+			anim_prop=props.size()-1
 		for m in obj.find_children("*","MeshInstance3D",true,false):
 			if it.asset in ["barrel","crate","bush","hay","fence"]: m.visibility_range_end=53
 			if it.asset in ["apple","poplar"] and obj.position.length()>74:
@@ -371,6 +385,7 @@ func choose(i):
 
 func reset_world():
 	collapses.clear()
+	burning.clear()
 	for id in sections:
 		for data in sections[id]:
 			data[0].transform=data[1]
@@ -617,7 +632,11 @@ func handle():
 								d=part.global_position.distance_to(p)
 						if closest:
 							closest.visible=false
-							fx.explode(closest.global_position,1.3,true)
+							fx.crumble(closest.global_transform,closest.get_aabb(),TILES if "Roof" in closest.name else STONE,16,.8)
+							fx.explode(closest.global_position,.8,true)
+					if prop.hp<prop.full*.5 and not burning.has(e[1]):
+						burning[e[1]]=true
+						fx.fire(props[e[1]].global_position+Vector3.UP*.5,1.6*props[e[1]].scale.x,40.)
 				sound.play("hit",gain-3,randf_range(.85,1.25),pan)
 				if e[0]=="hit":
 					if e[1]==sim.human:
@@ -628,6 +647,7 @@ func handle():
 						damage=e[4]
 			"burst":
 				fx.explode(p,2.65)
+				fx.wreck(cars[e[1]].body,"Turret*")
 				sound.play("burst",minf(-4.,gain+1),.92,pan)
 				if dist<32: shake=maxf(shake,.37*(1.-dist/32.))
 				if e[3]==sim.human: notify(loc("Машина выбита    +7"),1.6)
@@ -639,7 +659,7 @@ func handle():
 				var obj = props[e[1]]
 				fx.explode(p,2.8 if prop.house else 1.05,not prop.heavy)
 				sound.play("break",gain-1,.72 if prop.house else 1.17,pan)
-				collapses[e[1]]=0.
+				begin_collapse(e[1])
 			"return":
 				if e[1]!=sim.human: continue
 				look=sim.units[e[1]].aim
@@ -662,28 +682,121 @@ func handle():
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 		sound.play("won" if sim.winner==0 else "lost",-6)
 
+# Every wall and roof slope gets its own way to fall, so no two houses come down alike.
+func begin_collapse(id):
+	var obj=props[id]
+	var c={t=0.,parts=[]}
+	collapses[id]=c
+	if not sections.has(id): return
+	var g=obj.global_transform
+	var inv=g.affine_inverse()
+	var mill=sim.props[id].key=="mill"
+	var fall=Vector3(randf_range(-1,1),0,randf_range(-1,1)).normalized()
+	# Top of the foundation in the building's own space: the heap lies on it.
+	var top=0.
+	for data in sections[id]:
+		if "Foot" in String(data[0].name): top=(data[1]*data[0].get_aabb()).end.y
+	for data in sections[id]:
+		var part=data[0]
+		var n=String(part.name)
+		if "Foot" in n or not part.visible: continue
+		var rest=inv*part.global_transform
+		var o=rest.origin
+		var out=Vector3(o.x,0,o.z).normalized() if Vector2(o.x,o.z).length()>.1 else fall
+		var e={part=part,rest=rest,mode="drop",delay=randf_range(0,.15),time=.8,dir=out,pivot=Vector3.ZERO,lean=randf_range(-.3,.3),landed=false,done=false,colors=STONE,top=top}
+		if mill:
+			e.mode="topple"
+			e.dir=fall
+			e.pivot=fall*1.7
+			e.delay=.12
+			e.time=1.85
+			if not ("Tower" in n or "Collar" in n): e.colors=TIMBER
+		elif "Wall" in n:
+			e.delay=randf_range(.25,.8)
+			if randf()<.55:
+				e.mode="topple"
+				e.dir=out if randf()<.7 else -out
+				e.pivot=Vector3(o.x,0,o.z)+e.dir*.3
+				e.time=randf_range(.8,1.1)
+			else:
+				e.mode="slump"
+				e.time=randf_range(1.,1.4)
+		else:
+			e.colors=TILES
+		c.parts.append(e)
+	fx.fire(g*Vector3(0,top+.15,0),(1.1 if mill else 2.3)*obj.scale.x,26.)
+	if not mill:
+		fx.fire(g*Vector3(randf_range(-3,3),top+.15,randf_range(-2,2)),1.3*obj.scale.x,17.)
+		fx.rubble(g,AABB(Vector3(-4.2,top,-3.2),Vector3(8.4,0,6.4)),STONE+TIMBER+TILES,34,(g*Vector3(0,top,0)).y)
+		fx.scorch(g*Vector3(0,top+.02,0),10.5*obj.scale.x)
+	fx.scorch(g.origin,(8. if mill else 16.)*obj.scale.x)
+
+# A part that has hit the ground breaks into bricks, dust and a low heap.
+func shatter(e):
+	var part=e.part
+	var box=part.get_aabb()
+	var xf=part.global_transform
+	var area=(xf.basis*box.size).abs()
+	fx.crumble(xf,box,e.colors,clampi(int(area.x*area.z*.35),10,34))
+	fx.rubble(xf,box,e.colors,clampi(int(area.x*area.z*.12),4,14))
+	sound.play("hit",-14-cam.global_position.distance_to(xf.origin)*.3,randf_range(.55,.75))
+
 func collapse(dt):
 	for id in collapses.keys():
+		var c=collapses[id]
 		var obj=props[id]
-		var t=minf(1,collapses[id]+dt*1.35)
-		collapses[id]=t
-		if sections.has(id):
-			for data in sections[id]:
-				var part=data[0]
-				var pos=data[1].origin
-				var dir=Vector3(pos.x,0,pos.z).normalized()
-				part.position=pos+dir*t*1.45-Vector3.UP*(pos.y+.65)*t*t
-				if "Wall" in part.name: part.rotation=Vector3(dir.z,0,-dir.x)*t*1.49
-				elif "Roof" in part.name: part.rotation.x=dir.z*t*.47
-				elif t>=1: part.visible=false
-			if t>=1:
-				for data in sections[id]:
-					if "Wall" in data[0].name: data[0].position.y=-.12
-		else:
+		c.t+=dt
+		if not sections.has(id):
+			var t=minf(1,c.t*1.35)
 			obj.rotation.x=1.42*t
 			obj.position.y=-1.1*t*t
-			if t>=1: obj.visible=false
-		if t>=1: collapses.erase(id)
+			if t>=1:
+				obj.visible=false
+				collapses.erase(id)
+			continue
+		var g=obj.global_transform
+		var busy=false
+		for e in c.parts:
+			if e.done: continue
+			busy=true
+			var s=clampf((c.t-e.delay)/e.time,0.,1.)
+			var part=e.part
+			var r=e.rest
+			match e.mode:
+				"topple":
+					# Falls over its bottom edge, faster and faster, and bursts on the ground.
+					var axis=Vector3.UP.cross(e.dir).normalized()
+					var turn=Transform3D(Basis(axis,1.5*s*s),e.pivot)*Transform3D(Basis.IDENTITY,-e.pivot)
+					part.global_transform=g*(turn*r)
+					if s>=1:
+						shatter(e)
+						part.visible=false
+						e.done=true
+				"slump":
+					# Sinks into its own footing in jerks, throwing dust from the base.
+					var h=r.origin.y*2.
+					var jolt=Vector3(randf_range(-1,1),0,randf_range(-1,1))*.24*s*(1.-s)
+					var tilt=Basis(e.dir.cross(Vector3.UP).normalized(),e.lean*s)
+					part.global_transform=g*Transform3D(tilt*r.basis,r.origin-Vector3.UP*h*.97*s*s+jolt)
+					if s>0 and randf()<dt*7.: fx.dust(g*Vector3(r.origin.x,.3,r.origin.z)+Vector3(randf_range(-2,2),0,randf_range(-2,2)),2.2)
+					if s>=1:
+						fx.rubble(g*Transform3D(r.basis,Vector3(r.origin.x,0,r.origin.z)),part.get_aabb(),e.colors,8)
+						part.visible=false
+						e.done=true
+				"drop":
+					# A roof slope caves in, slides to the middle and stays on the heap.
+					var down=s*s
+					var settle=clampf((c.t-e.delay-e.time)/1.6,0.,1.)
+					var pos=r.origin
+					pos.y=lerpf(pos.y,e.top+.95,down)-settle*.45
+					pos-=e.dir*1.1*down
+					var lean=Basis(e.dir.cross(Vector3.UP).normalized(),(.22+e.lean*.5)*down)*Basis(Vector3.UP,e.lean*.4*down)
+					part.global_transform=g*Transform3D(lean*r.basis,pos)
+					if s>=1 and not e.landed:
+						e.landed=true
+						fx.crumble(part.global_transform,part.get_aabb(),e.colors,18,.9)
+					if settle>=1: e.done=true
+		if not busy: collapses.erase(id)
 
 func sync_cars(dt):
 	dust-=dt
@@ -754,7 +867,7 @@ func _process(dt):
 	if state=="play" and not (test or tour or online_test): steer_camera(dt)
 	if net: network_step(dt)
 	if state=="pause" and not net: return
-	if anim: anim.rotate_z(dt*.19)
+	if anim and sim.props[anim_prop].hp>0: anim.rotate_z(dt*.19)
 	smoke_tick-=dt
 	if smoke_tick<=0:
 		smoke_tick=.45
@@ -766,7 +879,8 @@ func _process(dt):
 	if state in ["play","pause"]:
 		var input = controls() if not net else {}
 		if test or tour: input={gas=1.,turn=0.,look=look,fire=true}
-		if not net: accumulator+=dt if not (test or tour) else (1./12. if frame<100 else (.94 if test else .1))
+		if boom: input={gas=0.,turn=0.,look=look,fire=false}
+		if not net: accumulator+=dt if not (test or tour) or boom else (1./12. if frame<100 else (.94 if test else .1))
 		while not net and accumulator>=1./60. and sim.winner==-1:
 			advance(input,test and frame>70)
 			accumulator-=1./60.
@@ -798,7 +912,52 @@ func shot(label):
 	var err=get_viewport().get_texture().get_image().save_png(out+label+".png")
 	record(label+" screenshot "+str(err))
 
+func boom_test():
+	frame+=1
+	if frame==8:
+		choose(1)
+		start()
+	if frame==12:
+		free_cam=true
+		var u=sim.units[sim.human]
+		var best=null
+		for prop in sim.props:
+			if prop.key==("mill" if OS.get_cmdline_user_args().has("--mill") else "cottage") and (best==null or prop.pos.distance_to(u.pos)<best.pos.distance_to(u.pos)): best=prop
+		boom_shots=[["a_house",best]]
+		var at=xyz(best.pos)
+		cam.position=at+(Vector3(-24,12,-24) if best.key=="mill" else Vector3(-15,8,-15))
+		cam.look_at(at+Vector3.UP*2.5)
+		# The nearest enemy is moved next to the house, so both fit in the frame.
+		for e in sim.units:
+			if e.team==1:
+				e.pos=best.pos+Vector2(-9,1)
+				e.heading=1.
+				e.angle=1.
+				e.aim=2.4
+				break
+	if frame==16: shot("boom_00_before")
+	if frame==18:
+		var prop=boom_shots[0][1]
+		sim.damage_prop(prop,500,sim.human,prop.pos)
+		for e in sim.units:
+			if e.team==1:
+				e.hp=0
+				e.respawn=30.
+				e.speed=0.
+				sim.events.append(["burst",e.id,e.pos,sim.human])
+				break
+		boom_t=clock
+		boom_shots=[.25,.6,1.,1.5,2.4,4.,7.,10.]
+	if boom_t>=0 and not boom_shots.is_empty() and clock-boom_t>=boom_shots[0]:
+		shot("boom_%02d_%.2f" % [9-boom_shots.size(),boom_shots[0]])
+		record("fires %d pieces %d parts %d children %d" % [fx.fires.size(),fx.pieces.size(),fx.parts.size(),fx.get_child_count()])
+		boom_shots.pop_front()
+		if boom_shots.is_empty(): get_tree().create_timer(.3).timeout.connect(get_tree().quit)
+
 func testing():
+	if boom:
+		boom_test()
+		return
 	frame+=1
 	if frame==8:
 		record("cars %s props %s turret %s tip %s" % [cars.size(),props.size(),cars[0].head!=null,cars[0].tip!=null])

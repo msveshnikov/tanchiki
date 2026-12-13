@@ -33,4 +33,5 @@ How to build, test and play is in README.md; design decisions are in decisions.m
 - Declarations: no ads, no accounts, audience 13+, IARC PEGI 7 / ESRB 10+. Data safety: approximate location (country),
   app interactions and a device ID (IP hash). All are optional, encrypted in transit and not shared.
 - 1.2.1 (10201) was sent as the first production release on 2026-12-13, for 178 countries.
+- 1.2.2 (10202, destruction rework) is on the site only; Google Play still has 1.2.1. Its AAB was not built.
   Updates: a new AAB with a higher version code, then a production release with en-US/ru-RU notes.
