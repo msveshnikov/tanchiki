@@ -1,0 +1,19 @@
+# Танчики · Янтарная долина
+
+Командная аркада с камерой за машиной. В осенней деревне сходятся две пятёрки вымышленных машин. Выбираем «Стриж», «Шмель» или «Монолит», маневрируем между домами, разбиваем преграды световыми импульсами. После потери машины переходим к уцелевшему союзнику. Выигрывает последняя команда на поле. Повтор из итогового экрана, Windows x64, офлайн.
+
+## Стиль и запросы для встроенного imagegen
+
+Original premium PC game concept art, cinematic photoreal PBR, fictional Bohemian orchard valley in early autumn, warm raking sunlight, mist-blue distant hills, russet clay tiles, honey grass, aged ivory plaster, dark petrol steel, turquoise or vermilion luminous accents, richly weathered tactile surfaces, grounded proportions, no people, no real insignia. Landscape 16:9. A single immersive view down a winding dusty village lane from just above and behind one compact imaginary turquoise-striped tracked magic arena tank with luminous crystal projector, riveted rounded steel turret and worn metal tracks, occupying lower right third. A red rival peeks out beyond a low stone wall. Beautiful European farmhouses with shutters and chimneys, massive timber windmill at the fork, split rail fences, apple trees, tall poplars, drifting dust motes, flower verges, realistic clouds. Depth and rich contrast. No HUD, no text.
+
+Original premium PC game concept art, cinematic photoreal PBR, fictional Bohemian orchard valley in early autumn, warm raking sunlight, mist-blue distant hills, russet clay tiles, honey grass, aged ivory plaster, dark petrol steel, turquoise or vermilion luminous accents, richly weathered tactile surfaces, grounded proportions, no people, no real insignia. Landscape 16:9. Keep exactly the same art style as the reference image. Industrial design sheet, three completely different original magical arena tanks with prominent luminous turquoise crystal projector muzzles and segmented tracks, no real counterparts. Three rows showing each in large front three-quarter and smaller side and rear views. Top: Swift, low swept wedge fins and twin glowing prongs. Middle: Bumblebee, domed cast turret, chunky single ring emitter, yellow black hazard bands. Bottom: Monolith, tall angular stepped turret and massive rectangular twin emitters, four track pods. Weathered steel, turquoise enamel panels, readable silhouettes. Neutral grey studio backdrop. No labels, no text.
+
+Original premium PC game concept art, cinematic photoreal PBR, fictional Bohemian orchard valley in early autumn, warm raking sunlight, mist-blue distant hills, russet clay tiles, honey grass, aged ivory plaster, dark petrol steel, turquoise or vermilion luminous accents, richly weathered tactile surfaces, grounded proportions, no people, no real insignia. Landscape 16:9. Keep exactly the same style as the reference image. Empty location production board showing a wide street of different detailed plaster cottages and timber barns with a windmill, stone walls and timber fences above, and an overhead aerial view of the entire village with three north-south roads, cross lanes, a market square and orchards below. No vehicles, no people, no text.
+
+## Интерфейс
+
+Original premium PC game concept art, cinematic photoreal PBR, fictional Bohemian orchard valley in early autumn, warm raking sunlight, mist-blue distant hills, russet clay tiles, honey grass, aged ivory plaster, dark petrol steel, turquoise or vermilion luminous accents, richly weathered tactile surfaces, grounded proportions, no people, no real insignia. Landscape 16:9. Russian title and vehicle selection over a live view, bold ivory condensed type, amber primary button, charcoal translucent panels. Compact team pips, minimap, reticle, status. Pause, victory and defeat with replay. Late afternoon changing to dust and sparks during battle.
+
+## Этапы
+
+task1 — деревня, task2 — машины, task3 — планировка, task4 — команды и эффекты, task5 — игровой цикл и выпуск Windows.

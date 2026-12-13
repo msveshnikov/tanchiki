@@ -1,0 +1,114 @@
+{
+ "units": [
+  {
+   "marker": 0,
+   "name": "Ветер",
+   "kind": 1,
+   "team": 0,
+   "variant": 0,
+   "role": "центр"
+  },
+  {
+   "marker": 1,
+   "name": "Липа",
+   "kind": 2,
+   "team": 0,
+   "variant": 1,
+   "role": "левая"
+  },
+  {
+   "marker": 2,
+   "name": "Тайфун",
+   "kind": 0,
+   "team": 0,
+   "variant": 2,
+   "role": "правая"
+  },
+  {
+   "marker": 3,
+   "name": "Сова",
+   "kind": 1,
+   "team": 0,
+   "variant": 3,
+   "role": "обход"
+  },
+  {
+   "marker": 4,
+   "name": "Оникс",
+   "kind": 0,
+   "team": 0,
+   "variant": 4,
+   "role": "обход"
+  },
+  {
+   "marker": 5,
+   "name": "Янтарь",
+   "kind": 1,
+   "team": 1,
+   "variant": 0,
+   "role": "центр"
+  },
+  {
+   "marker": 6,
+   "name": "Шорох",
+   "kind": 0,
+   "team": 1,
+   "variant": 1,
+   "role": "левая"
+  },
+  {
+   "marker": 7,
+   "name": "Корсар",
+   "kind": 2,
+   "team": 1,
+   "variant": 2,
+   "role": "правая"
+  },
+  {
+   "marker": 8,
+   "name": "Искра",
+   "kind": 0,
+   "team": 1,
+   "variant": 3,
+   "role": "обход"
+  },
+  {
+   "marker": 9,
+   "name": "Вулкан",
+   "kind": 1,
+   "team": 1,
+   "variant": 4,
+   "role": "обход"
+  }
+ ],
+ "fx": [
+  {
+   "kind": "smoke",
+   "index": 27
+  },
+  {
+   "kind": "smoke",
+   "index": 63
+  },
+  {
+   "kind": "smoke",
+   "index": 72
+  },
+  {
+   "kind": "smoke",
+   "index": 108
+  },
+  {
+   "kind": "smoke",
+   "index": 153
+  },
+  {
+   "kind": "smoke",
+   "index": 213
+  },
+  {
+   "kind": "smoke",
+   "index": 297
+  }
+ ]
+}

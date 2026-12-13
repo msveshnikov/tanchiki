@@ -1,0 +1,6225 @@
+{
+ "instances": [
+  {
+   "asset": "landscape",
+   "path": "res://assets/props/landscape.gltf",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    0,
+    0
+   ],
+   "hp": 0
+  },
+  {
+   "asset": "mill",
+   "path": "res://assets/architecture/mill.gltf",
+   "pos": [
+    -8,
+    0,
+    -7
+   ],
+   "yaw": 0,
+   "scale": 1.15,
+   "size": [
+    11.5,
+    11.5
+   ],
+   "hp": 165
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -63.501,
+    0,
+    -43
+   ],
+   "yaw": 2.381,
+   "scale": 1.052,
+   "size": [
+    1.0517992627827712,
+    1.0517992627827712
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -63.826,
+    0,
+    -35
+   ],
+   "yaw": 1.417,
+   "scale": 1.155,
+   "size": [
+    1.1548518708363638,
+    1.1548518708363638
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -56.672,
+    0,
+    -43
+   ],
+   "yaw": 1.416,
+   "scale": 1.008,
+   "size": [
+    1.0081659548895738,
+    1.0081659548895738
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -56.878,
+    0,
+    -35
+   ],
+   "yaw": 0.34,
+   "scale": 1.136,
+   "size": [
+    1.1356479754894018,
+    1.1356479754894018
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    -60,
+    0,
+    -39
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -62.5,
+    0,
+    -46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -57.5,
+    0,
+    -46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -66.9,
+    0,
+    -32.25
+   ],
+   "yaw": -0.929,
+   "scale": 0.955,
+   "size": [
+    1.528167617720763,
+    1.528167617720763
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -65,
+    0,
+    -32
+   ],
+   "yaw": 1.063,
+   "scale": 0.868,
+   "size": [
+    1.3892183718911462,
+    1.3892183718911462
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "cottage",
+   "path": "res://assets/architecture/cottage.gltf",
+   "pos": [
+    -60.354,
+    0,
+    -13.949
+   ],
+   "yaw": 3.15,
+   "scale": 1.055,
+   "size": [
+    10.548432257252664,
+    8.438745805802132
+   ],
+   "hp": 105
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -53.4,
+    0,
+    -7.3
+   ],
+   "yaw": -1.661,
+   "scale": 1.187,
+   "size": [
+    1.186556647242814,
+    1.186556647242814
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    -65.7,
+    0,
+    -17.9
+   ],
+   "yaw": 0.564,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -64,
+    0,
+    -18.9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -62.5,
+    0,
+    -5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -57.5,
+    0,
+    -5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -53.1,
+    0,
+    -19.75
+   ],
+   "yaw": 0.148,
+   "scale": 1.017,
+   "size": [
+    1.6266061257480502,
+    1.6266061257480502
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -55,
+    0,
+    -20
+   ],
+   "yaw": 1.841,
+   "scale": 1.077,
+   "size": [
+    1.7239994740716833,
+    1.7239994740716833
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "barn",
+   "path": "res://assets/architecture/barn.gltf",
+   "pos": [
+    -60.424,
+    0,
+    14.323
+   ],
+   "yaw": -0.001,
+   "scale": 0.903,
+   "size": [
+    9.027469605999922,
+    7.221975684799938
+   ],
+   "hp": 85
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -66.6,
+    0,
+    7.3
+   ],
+   "yaw": -1.369,
+   "scale": 1.229,
+   "size": [
+    1.2285707772559582,
+    1.2285707772559582
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -54.3,
+    0,
+    17.9
+   ],
+   "yaw": 0.268,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -56,
+    0,
+    18.9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -62.5,
+    0,
+    5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -57.5,
+    0,
+    5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -66.9,
+    0,
+    19.75
+   ],
+   "yaw": -0.842,
+   "scale": 1.231,
+   "size": [
+    1.969108324887381,
+    1.969108324887381
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -65,
+    0,
+    20
+   ],
+   "yaw": -2.928,
+   "scale": 1.144,
+   "size": [
+    1.8297244566788302,
+    1.8297244566788302
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "cottage",
+   "path": "res://assets/architecture/cottage.gltf",
+   "pos": [
+    -59.694,
+    0,
+    39.815
+   ],
+   "yaw": 1.502,
+   "scale": 1.055,
+   "size": [
+    10.552445011265906,
+    8.441956009012724
+   ],
+   "hp": 105
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -53.4,
+    0,
+    33.3
+   ],
+   "yaw": 0.716,
+   "scale": 1.185,
+   "size": [
+    1.184669129137661,
+    1.184669129137661
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -65.7,
+    0,
+    43.9
+   ],
+   "yaw": 0.878,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -64,
+    0,
+    44.9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -62.5,
+    0,
+    31.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -57.5,
+    0,
+    31.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -53.1,
+    0,
+    45.75
+   ],
+   "yaw": 1.459,
+   "scale": 1.074,
+   "size": [
+    1.7185669816130862,
+    1.7185669816130862
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -55,
+    0,
+    46
+   ],
+   "yaw": -1.603,
+   "scale": 1.177,
+   "size": [
+    1.8835236293286943,
+    1.8835236293286943
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "cottage",
+   "path": "res://assets/architecture/cottage.gltf",
+   "pos": [
+    -35.351,
+    0,
+    -39.369
+   ],
+   "yaw": 3.175,
+   "scale": 0.928,
+   "size": [
+    9.278428867380846,
+    7.4227430939046775
+   ],
+   "hp": 105
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -29.4,
+    0,
+    -33.3
+   ],
+   "yaw": 1.203,
+   "scale": 1.049,
+   "size": [
+    0.7343711729780318,
+    0.7343711729780318
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    -41.7,
+    0,
+    -43.9
+   ],
+   "yaw": 0.31,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -40,
+    0,
+    -44.9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -38.5,
+    0,
+    -31.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -33.5,
+    0,
+    -31.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -42.75,
+    0,
+    -39
+   ],
+   "yaw": 1.571,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -29.1,
+    0,
+    -45.75
+   ],
+   "yaw": -2.654,
+   "scale": 1.026,
+   "size": [
+    1.6411635414085268,
+    1.6411635414085268
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -31,
+    0,
+    -46
+   ],
+   "yaw": -1.455,
+   "scale": 1.105,
+   "size": [
+    1.7683318084593438,
+    1.7683318084593438
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "manor",
+   "path": "res://assets/architecture/manor.gltf",
+   "pos": [
+    -36.521,
+    0,
+    -12.559
+   ],
+   "yaw": 3.129,
+   "scale": 1.008,
+   "size": [
+    10.075840069044805,
+    8.060672055235845
+   ],
+   "hp": 140
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -42.6,
+    0,
+    -18.7
+   ],
+   "yaw": -1.413,
+   "scale": 1.107,
+   "size": [
+    1.1065929469462663,
+    1.1065929469462663
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -30.3,
+    0,
+    -8.1
+   ],
+   "yaw": 0.794,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -32,
+    0,
+    -7.1
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -38.5,
+    0,
+    -20.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -33.5,
+    0,
+    -20.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -42.75,
+    0,
+    -13
+   ],
+   "yaw": 1.571,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -42.9,
+    0,
+    -6.25
+   ],
+   "yaw": -1.753,
+   "scale": 1.05,
+   "size": [
+    1.6805337392291415,
+    1.6805337392291415
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -41,
+    0,
+    -6
+   ],
+   "yaw": 2.983,
+   "scale": 1.028,
+   "size": [
+    1.6447340853762644,
+    1.6447340853762644
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -39.946,
+    0,
+    9
+   ],
+   "yaw": 1.359,
+   "scale": 0.871,
+   "size": [
+    0.8706924260762683,
+    0.8706924260762683
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -39.461,
+    0,
+    17
+   ],
+   "yaw": -0.902,
+   "scale": 0.831,
+   "size": [
+    0.8312882403169973,
+    0.8312882403169973
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -32.646,
+    0,
+    9
+   ],
+   "yaw": 0.48,
+   "scale": 1.046,
+   "size": [
+    1.0464733092029692,
+    1.0464733092029692
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -32.461,
+    0,
+    17
+   ],
+   "yaw": 1.826,
+   "scale": 1.028,
+   "size": [
+    1.0276125319966836,
+    1.0276125319966836
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    -36,
+    0,
+    13
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -38.5,
+    0,
+    5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -33.5,
+    0,
+    5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -42.75,
+    0,
+    13
+   ],
+   "yaw": 1.571,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -29.1,
+    0,
+    19.75
+   ],
+   "yaw": -2.751,
+   "scale": 1.069,
+   "size": [
+    1.7106621187592523,
+    1.7106621187592523
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -31,
+    0,
+    20
+   ],
+   "yaw": -1.193,
+   "scale": 1.019,
+   "size": [
+    1.629774007532287,
+    1.629774007532287
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "cottage",
+   "path": "res://assets/architecture/cottage.gltf",
+   "pos": [
+    -35.275,
+    0,
+    37.699
+   ],
+   "yaw": 1.527,
+   "scale": 0.929,
+   "size": [
+    9.285027554379964,
+    7.4280220435039706
+   ],
+   "hp": 105
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -42.6,
+    0,
+    44.7
+   ],
+   "yaw": -1.809,
+   "scale": 1.006,
+   "size": [
+    0.7040525265286063,
+    0.7040525265286063
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    -30.3,
+    0,
+    34.1
+   ],
+   "yaw": 0.706,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -32,
+    0,
+    33.1
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -38.5,
+    0,
+    46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -33.5,
+    0,
+    46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -42.75,
+    0,
+    39
+   ],
+   "yaw": 1.571,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -42.9,
+    0,
+    32.25
+   ],
+   "yaw": -0.499,
+   "scale": 0.922,
+   "size": [
+    1.4753795775788492,
+    1.4753795775788492
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -41,
+    0,
+    32
+   ],
+   "yaw": -0.129,
+   "scale": 1.121,
+   "size": [
+    1.7937010794858275,
+    1.7937010794858275
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "manor",
+   "path": "res://assets/architecture/manor.gltf",
+   "pos": [
+    -12.344,
+    0,
+    -38.409
+   ],
+   "yaw": 1.621,
+   "scale": 1.05,
+   "size": [
+    10.503826392121415,
+    8.403061113697131
+   ],
+   "hp": 140
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -18.6,
+    0,
+    -44.7
+   ],
+   "yaw": 1.764,
+   "scale": 0.989,
+   "size": [
+    0.9885747788652499,
+    0.9885747788652499
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -6.3,
+    0,
+    -34.1
+   ],
+   "yaw": 0.944,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -8,
+    0,
+    -33.1
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -14.5,
+    0,
+    -46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -9.5,
+    0,
+    -46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -18.9,
+    0,
+    -32.25
+   ],
+   "yaw": 1.485,
+   "scale": 0.922,
+   "size": [
+    1.4746787182678331,
+    1.4746787182678331
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -17,
+    0,
+    -32
+   ],
+   "yaw": 1.746,
+   "scale": 1.13,
+   "size": [
+    1.8073199058971317,
+    1.8073199058971317
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -17,
+    0,
+    -18
+   ],
+   "yaw": 0.74,
+   "scale": 0.984,
+   "size": [
+    0.6886066457814745,
+    0.6886066457814745
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -14,
+    0,
+    -18
+   ],
+   "yaw": -2.751,
+   "scale": 1.176,
+   "size": [
+    0.8232423936132243,
+    0.8232423936132243
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -14,
+    0,
+    -9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "cottage",
+   "path": "res://assets/architecture/cottage.gltf",
+   "pos": [
+    -12.668,
+    0,
+    14.06
+   ],
+   "yaw": 3.186,
+   "scale": 0.913,
+   "size": [
+    9.12979387990427,
+    7.303835103923416
+   ],
+   "hp": 105
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -18.6,
+    0,
+    7.3
+   ],
+   "yaw": 2.895,
+   "scale": 0.925,
+   "size": [
+    0.6471833196530493,
+    0.6471833196530493
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    -6.3,
+    0,
+    17.9
+   ],
+   "yaw": 0.124,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -8,
+    0,
+    18.9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -14.5,
+    0,
+    5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -9.5,
+    0,
+    5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -18.9,
+    0,
+    19.75
+   ],
+   "yaw": -2.683,
+   "scale": 0.984,
+   "size": [
+    1.573840430814613,
+    1.573840430814613
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -17,
+    0,
+    20
+   ],
+   "yaw": 1.419,
+   "scale": 1.168,
+   "size": [
+    1.86901652422276,
+    1.86901652422276
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "cottage",
+   "path": "res://assets/architecture/cottage.gltf",
+   "pos": [
+    -11.937,
+    0,
+    38.027
+   ],
+   "yaw": 0.036,
+   "scale": 0.92,
+   "size": [
+    9.204184143194562,
+    7.363347314555649
+   ],
+   "hp": 105
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -5.4,
+    0,
+    44.7
+   ],
+   "yaw": 1.32,
+   "scale": 1.06,
+   "size": [
+    1.0601128384347798,
+    1.0601128384347798
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -17.7,
+    0,
+    34.1
+   ],
+   "yaw": 0.789,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -16,
+    0,
+    33.1
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -14.5,
+    0,
+    46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -9.5,
+    0,
+    46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -5.1,
+    0,
+    32.25
+   ],
+   "yaw": -1.331,
+   "scale": 1.123,
+   "size": [
+    1.7969638602461355,
+    1.7969638602461355
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    -7,
+    0,
+    32
+   ],
+   "yaw": 0.567,
+   "scale": 1.203,
+   "size": [
+    1.925511154344343,
+    1.925511154344343
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "barn",
+   "path": "res://assets/architecture/barn.gltf",
+   "pos": [
+    12.149,
+    0,
+    -39.467
+   ],
+   "yaw": 3.195,
+   "scale": 0.926,
+   "size": [
+    9.256615691530083,
+    7.405292553224067
+   ],
+   "hp": 85
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    18.6,
+    0,
+    -33.3
+   ],
+   "yaw": 2.807,
+   "scale": 1.072,
+   "size": [
+    1.0722491444908226,
+    1.0722491444908226
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    6.3,
+    0,
+    -43.9
+   ],
+   "yaw": 0.302,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    8,
+    0,
+    -44.9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    9.5,
+    0,
+    -31.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    14.5,
+    0,
+    -31.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    5.25,
+    0,
+    -39
+   ],
+   "yaw": 1.571,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    18.9,
+    0,
+    -45.75
+   ],
+   "yaw": -1.806,
+   "scale": 0.993,
+   "size": [
+    1.588553491855944,
+    1.588553491855944
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    17,
+    0,
+    -46
+   ],
+   "yaw": 1.162,
+   "scale": 1.161,
+   "size": [
+    1.8580972050287894,
+    1.8580972050287894
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "cottage",
+   "path": "res://assets/architecture/cottage.gltf",
+   "pos": [
+    12.082,
+    0,
+    -13.364
+   ],
+   "yaw": -1.524,
+   "scale": 0.983,
+   "size": [
+    9.830610820593412,
+    7.864488656474729
+   ],
+   "hp": 105
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    5.4,
+    0,
+    -7.3
+   ],
+   "yaw": 1.217,
+   "scale": 0.904,
+   "size": [
+    0.6326971120616114,
+    0.6326971120616114
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    17.7,
+    0,
+    -17.9
+   ],
+   "yaw": 0.051,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    16,
+    0,
+    -18.9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    9.5,
+    0,
+    -5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    14.5,
+    0,
+    -5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    5.25,
+    0,
+    -13
+   ],
+   "yaw": 1.571,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    5.1,
+    0,
+    -19.75
+   ],
+   "yaw": 1.477,
+   "scale": 0.972,
+   "size": [
+    1.5553579153600479,
+    1.5553579153600479
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    7,
+    0,
+    -20
+   ],
+   "yaw": -2.947,
+   "scale": 1.131,
+   "size": [
+    1.8100151208441144,
+    1.8100151208441144
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    8.944,
+    0,
+    9
+   ],
+   "yaw": -0.793,
+   "scale": 1.003,
+   "size": [
+    1.0027084778165931,
+    1.0027084778165931
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    8.218,
+    0,
+    17
+   ],
+   "yaw": 1.898,
+   "scale": 1.216,
+   "size": [
+    1.215921044791668,
+    1.215921044791668
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    15.24,
+    0,
+    9
+   ],
+   "yaw": -0.643,
+   "scale": 0.952,
+   "size": [
+    0.9521841042978596,
+    0.9521841042978596
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    15.883,
+    0,
+    17
+   ],
+   "yaw": 0.4,
+   "scale": 0.996,
+   "size": [
+    0.9959812958771422,
+    0.9959812958771422
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    12,
+    0,
+    13
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    9.5,
+    0,
+    20.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    14.5,
+    0,
+    20.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    5.25,
+    0,
+    13
+   ],
+   "yaw": 1.571,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    18.9,
+    0,
+    6.25
+   ],
+   "yaw": 2.268,
+   "scale": 1.235,
+   "size": [
+    1.9754848181544085,
+    1.9754848181544085
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    17,
+    0,
+    6
+   ],
+   "yaw": -2.256,
+   "scale": 1.195,
+   "size": [
+    1.9117710483752326,
+    1.9117710483752326
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "manor",
+   "path": "res://assets/architecture/manor.gltf",
+   "pos": [
+    12.278,
+    0,
+    40.159
+   ],
+   "yaw": 3.119,
+   "scale": 0.953,
+   "size": [
+    9.530302113753228,
+    7.624241691002582
+   ],
+   "hp": 140
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    5.4,
+    0,
+    33.3
+   ],
+   "yaw": -2.439,
+   "scale": 0.884,
+   "size": [
+    0.6185681931186866,
+    0.6185681931186866
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    17.7,
+    0,
+    43.9
+   ],
+   "yaw": 0.688,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    16,
+    0,
+    44.9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    9.5,
+    0,
+    31.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    14.5,
+    0,
+    31.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    5.25,
+    0,
+    39
+   ],
+   "yaw": 1.571,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    5.1,
+    0,
+    45.75
+   ],
+   "yaw": 0.583,
+   "scale": 1.115,
+   "size": [
+    1.783420915726736,
+    1.783420915726736
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    7,
+    0,
+    46
+   ],
+   "yaw": -2.48,
+   "scale": 1.237,
+   "size": [
+    1.9799304777394733,
+    1.9799304777394733
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "cottage",
+   "path": "res://assets/architecture/cottage.gltf",
+   "pos": [
+    35.598,
+    0,
+    -38.98
+   ],
+   "yaw": -1.605,
+   "scale": 1.054,
+   "size": [
+    10.544957938662748,
+    8.435966350930197
+   ],
+   "hp": 105
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    29.4,
+    0,
+    -44.7
+   ],
+   "yaw": 0.17,
+   "scale": 1.105,
+   "size": [
+    1.1048171591794307,
+    1.1048171591794307
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    41.7,
+    0,
+    -34.1
+   ],
+   "yaw": 0.459,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    40,
+    0,
+    -33.1
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    33.5,
+    0,
+    -46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    38.5,
+    0,
+    -46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    29.1,
+    0,
+    -32.25
+   ],
+   "yaw": -0.381,
+   "scale": 0.9,
+   "size": [
+    1.4397127861025312,
+    1.4397127861025312
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    31,
+    0,
+    -32
+   ],
+   "yaw": -1.057,
+   "scale": 1.027,
+   "size": [
+    1.6434089546380695,
+    1.6434089546380695
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    32.252,
+    0,
+    -17
+   ],
+   "yaw": -0.526,
+   "scale": 1.096,
+   "size": [
+    1.096302930134376,
+    1.096302930134376
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    32.7,
+    0,
+    -9
+   ],
+   "yaw": -1.075,
+   "scale": 0.849,
+   "size": [
+    0.8493520797880306,
+    0.8493520797880306
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    39.031,
+    0,
+    -17
+   ],
+   "yaw": -1.995,
+   "scale": 0.857,
+   "size": [
+    0.8568641896115529,
+    0.8568641896115529
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    39.249,
+    0,
+    -9
+   ],
+   "yaw": 2.694,
+   "scale": 1.088,
+   "size": [
+    1.0883237453275623,
+    1.0883237453275623
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    36,
+    0,
+    -13
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    33.5,
+    0,
+    -20.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    38.5,
+    0,
+    -20.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    42.9,
+    0,
+    -6.25
+   ],
+   "yaw": 0.494,
+   "scale": 1.047,
+   "size": [
+    1.6753457550398316,
+    1.6753457550398316
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    41,
+    0,
+    -6
+   ],
+   "yaw": 2.195,
+   "scale": 0.838,
+   "size": [
+    1.3415867149360476,
+    1.3415867149360476
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "manor",
+   "path": "res://assets/architecture/manor.gltf",
+   "pos": [
+    36.155,
+    0,
+    11.648
+   ],
+   "yaw": 3.093,
+   "scale": 0.916,
+   "size": [
+    9.164047825334778,
+    7.331238260267823
+   ],
+   "hp": 140
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    29.4,
+    0,
+    18.7
+   ],
+   "yaw": 2.192,
+   "scale": 0.897,
+   "size": [
+    0.8973691914285569,
+    0.8973691914285569
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    41.7,
+    0,
+    8.1
+   ],
+   "yaw": 0.582,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    40,
+    0,
+    7.1
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    33.5,
+    0,
+    20.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    38.5,
+    0,
+    20.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    29.1,
+    0,
+    6.25
+   ],
+   "yaw": 1.422,
+   "scale": 0.833,
+   "size": [
+    1.3321138663475312,
+    1.3321138663475312
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    31,
+    0,
+    6
+   ],
+   "yaw": -2.311,
+   "scale": 1.172,
+   "size": [
+    1.8746127230456349,
+    1.8746127230456349
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "manor",
+   "path": "res://assets/architecture/manor.gltf",
+   "pos": [
+    36.1,
+    0,
+    37.954
+   ],
+   "yaw": 3.157,
+   "scale": 1.017,
+   "size": [
+    10.168641734551693,
+    8.134913387641355
+   ],
+   "hp": 140
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    42.6,
+    0,
+    44.7
+   ],
+   "yaw": -1.438,
+   "scale": 1.2,
+   "size": [
+    0.8402241659193544,
+    0.8402241659193544
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    30.3,
+    0,
+    34.1
+   ],
+   "yaw": 0.59,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    32,
+    0,
+    33.1
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    33.5,
+    0,
+    46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    38.5,
+    0,
+    46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    42.9,
+    0,
+    32.25
+   ],
+   "yaw": 0.171,
+   "scale": 0.986,
+   "size": [
+    1.577181122034871,
+    1.577181122034871
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    41,
+    0,
+    32
+   ],
+   "yaw": 0.816,
+   "scale": 1.219,
+   "size": [
+    1.9505689149547358,
+    1.9505689149547358
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "cottage",
+   "path": "res://assets/architecture/cottage.gltf",
+   "pos": [
+    59.999,
+    0,
+    -37.956
+   ],
+   "yaw": -0.065,
+   "scale": 0.948,
+   "size": [
+    9.483744667646368,
+    7.586995734117095
+   ],
+   "hp": 105
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    66.6,
+    0,
+    -44.7
+   ],
+   "yaw": 1.129,
+   "scale": 0.829,
+   "size": [
+    0.5806495628566365,
+    0.5806495628566365
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    54.3,
+    0,
+    -34.1
+   ],
+   "yaw": 0.454,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    56,
+    0,
+    -33.1
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    57.5,
+    0,
+    -46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    62.5,
+    0,
+    -46.7
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    53.25,
+    0,
+    -39
+   ],
+   "yaw": 1.571,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    66.9,
+    0,
+    -32.25
+   ],
+   "yaw": -0.611,
+   "scale": 0.931,
+   "size": [
+    1.4893460802208258,
+    1.4893460802208258
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    65,
+    0,
+    -32
+   ],
+   "yaw": -2.357,
+   "scale": 0.966,
+   "size": [
+    1.5457907932775625,
+    1.5457907932775625
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "barn",
+   "path": "res://assets/architecture/barn.gltf",
+   "pos": [
+    59.471,
+    0,
+    -14.231
+   ],
+   "yaw": 3.123,
+   "scale": 0.984,
+   "size": [
+    9.84242710460606,
+    7.873941683684848
+   ],
+   "hp": 85
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    53.4,
+    0,
+    -7.3
+   ],
+   "yaw": -0.607,
+   "scale": 0.995,
+   "size": [
+    0.9953492846863133,
+    0.9953492846863133
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    65.7,
+    0,
+    -17.9
+   ],
+   "yaw": 0.13,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    64,
+    0,
+    -18.9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    57.5,
+    0,
+    -5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    62.5,
+    0,
+    -5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    53.25,
+    0,
+    -13
+   ],
+   "yaw": 1.571,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    53.1,
+    0,
+    -19.75
+   ],
+   "yaw": -2.817,
+   "scale": 1.075,
+   "size": [
+    1.7196121623364875,
+    1.7196121623364875
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    55,
+    0,
+    -20
+   ],
+   "yaw": 2.283,
+   "scale": 0.989,
+   "size": [
+    1.583069240013561,
+    1.583069240013561
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "barn",
+   "path": "res://assets/architecture/barn.gltf",
+   "pos": [
+    59.349,
+    0,
+    13.471
+   ],
+   "yaw": -1.592,
+   "scale": 1.035,
+   "size": [
+    10.349202705466347,
+    8.279362164373078
+   ],
+   "hp": 85
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    66.6,
+    0,
+    7.3
+   ],
+   "yaw": 0.806,
+   "scale": 1.173,
+   "size": [
+    1.1733367549974765,
+    1.1733367549974765
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    54.3,
+    0,
+    17.9
+   ],
+   "yaw": 0.315,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    56,
+    0,
+    18.9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    57.5,
+    0,
+    5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    62.5,
+    0,
+    5.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    53.25,
+    0,
+    13
+   ],
+   "yaw": 1.571,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    66.9,
+    0,
+    19.75
+   ],
+   "yaw": -1.222,
+   "scale": 0.848,
+   "size": [
+    1.3564374276290003,
+    1.3564374276290003
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    65,
+    0,
+    20
+   ],
+   "yaw": -2.331,
+   "scale": 1.016,
+   "size": [
+    1.6261646484525274,
+    1.6261646484525274
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    56.756,
+    0,
+    35
+   ],
+   "yaw": 2.463,
+   "scale": 1.19,
+   "size": [
+    1.1898337775849144,
+    1.1898337775849144
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    56.714,
+    0,
+    43
+   ],
+   "yaw": 0.12,
+   "scale": 0.846,
+   "size": [
+    0.8462041013705387,
+    0.8462041013705387
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    63.355,
+    0,
+    35
+   ],
+   "yaw": -1.282,
+   "scale": 0.941,
+   "size": [
+    0.9408955922675896,
+    0.9408955922675896
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    63.523,
+    0,
+    43
+   ],
+   "yaw": 1.894,
+   "scale": 1.182,
+   "size": [
+    1.181563880869805,
+    1.181563880869805
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    60,
+    0,
+    39
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    57.5,
+    0,
+    31.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    62.5,
+    0,
+    31.3
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    53.25,
+    0,
+    39
+   ],
+   "yaw": 1.571,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    53.1,
+    0,
+    45.75
+   ],
+   "yaw": -1.85,
+   "scale": 1.128,
+   "size": [
+    1.805572953230351,
+    1.805572953230351
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "bush",
+   "path": "res://assets/props/bush.gltf",
+   "pos": [
+    55,
+    0,
+    46
+   ],
+   "yaw": -1.637,
+   "scale": 0.976,
+   "size": [
+    1.5612696002810207,
+    1.5612696002810207
+   ],
+   "hp": 5
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -60,
+    0,
+    -62
+   ],
+   "yaw": -2.01,
+   "scale": 0.88,
+   "size": [
+    0.8796172162833875,
+    0.8796172162833875
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "barn",
+   "path": "res://assets/architecture/barn.gltf",
+   "pos": [
+    -60,
+    0,
+    -69
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    10,
+    8
+   ],
+   "hp": 85
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -36,
+    0,
+    -62
+   ],
+   "yaw": -0.31,
+   "scale": 1.152,
+   "size": [
+    0.8065077946347986,
+    0.8065077946347986
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "barn",
+   "path": "res://assets/architecture/barn.gltf",
+   "pos": [
+    -36,
+    0,
+    -69
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    10,
+    8
+   ],
+   "hp": 85
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -12,
+    0,
+    -62
+   ],
+   "yaw": -0.082,
+   "scale": 1.171,
+   "size": [
+    1.170519408263046,
+    1.170519408263046
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "manor",
+   "path": "res://assets/architecture/manor.gltf",
+   "pos": [
+    -12,
+    0,
+    -69
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    10,
+    8
+   ],
+   "hp": 140
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    12,
+    0,
+    -62
+   ],
+   "yaw": 2.148,
+   "scale": 1.041,
+   "size": [
+    0.7286421194583599,
+    0.7286421194583599
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "manor",
+   "path": "res://assets/architecture/manor.gltf",
+   "pos": [
+    12,
+    0,
+    -69
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    10,
+    8
+   ],
+   "hp": 140
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    36,
+    0,
+    -62
+   ],
+   "yaw": 1.782,
+   "scale": 1.135,
+   "size": [
+    0.7943979292289562,
+    0.7943979292289562
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "manor",
+   "path": "res://assets/architecture/manor.gltf",
+   "pos": [
+    36,
+    0,
+    -69
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    10,
+    8
+   ],
+   "hp": 140
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    60,
+    0,
+    -62
+   ],
+   "yaw": -2.916,
+   "scale": 1.076,
+   "size": [
+    0.7535038271228435,
+    0.7535038271228435
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "barn",
+   "path": "res://assets/architecture/barn.gltf",
+   "pos": [
+    60,
+    0,
+    -69
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    10,
+    8
+   ],
+   "hp": 85
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -71.484,
+    0,
+    -75.82
+   ],
+   "yaw": 0.537,
+   "scale": 1.045,
+   "size": [
+    0.7315163052486431,
+    0.7315163052486431
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -75.62,
+    0,
+    -71.394
+   ],
+   "yaw": -2.875,
+   "scale": 0.984,
+   "size": [
+    0.9843135791486805,
+    0.9843135791486805
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -65.415,
+    0,
+    -79.966
+   ],
+   "yaw": 1.754,
+   "scale": 0.932,
+   "size": [
+    0.9323231985301296,
+    0.9323231985301296
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -76.479,
+    0,
+    -65.72
+   ],
+   "yaw": 0.039,
+   "scale": 1.033,
+   "size": [
+    1.0325404022596634,
+    1.0325404022596634
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -59.067,
+    0,
+    -82.885
+   ],
+   "yaw": 0.576,
+   "scale": 0.888,
+   "size": [
+    0.6216860722975712,
+    0.6216860722975712
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -79.651,
+    0,
+    -59.475
+   ],
+   "yaw": 1.814,
+   "scale": 1.174,
+   "size": [
+    1.1738250905015555,
+    1.1738250905015555
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -53.716,
+    0,
+    -81.639
+   ],
+   "yaw": 1.907,
+   "scale": 0.971,
+   "size": [
+    0.9709664462868707,
+    0.9709664462868707
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -79.914,
+    0,
+    -53.839
+   ],
+   "yaw": 0.294,
+   "scale": 1.154,
+   "size": [
+    0.8075333649074599,
+    0.8075333649074599
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -47.32,
+    0,
+    -76.679
+   ],
+   "yaw": 2.89,
+   "scale": 0.999,
+   "size": [
+    0.9988830160832611,
+    0.9988830160832611
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -79.578,
+    0,
+    -47.376
+   ],
+   "yaw": 2.092,
+   "scale": 0.848,
+   "size": [
+    0.5934997102038965,
+    0.5934997102038965
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -41.915,
+    0,
+    -81.494
+   ],
+   "yaw": -0.699,
+   "scale": 0.869,
+   "size": [
+    0.6086458569445227,
+    0.6086458569445227
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -77.52,
+    0,
+    -41.634
+   ],
+   "yaw": -2.455,
+   "scale": 0.891,
+   "size": [
+    0.6235564882575277,
+    0.6235564882575277
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -35.205,
+    0,
+    -83.109
+   ],
+   "yaw": -1.376,
+   "scale": 1.065,
+   "size": [
+    0.7454179020530401,
+    0.7454179020530401
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -80.984,
+    0,
+    -35.483
+   ],
+   "yaw": -0.196,
+   "scale": 0.989,
+   "size": [
+    0.6923053092202001,
+    0.6923053092202001
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -29.286,
+    0,
+    -77.128
+   ],
+   "yaw": -0.777,
+   "scale": 1.146,
+   "size": [
+    1.1458450110223315,
+    1.1458450110223315
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -77.015,
+    0,
+    -29.692
+   ],
+   "yaw": 2.193,
+   "scale": 0.918,
+   "size": [
+    0.9179278161582853,
+    0.9179278161582853
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -23.126,
+    0,
+    -78.641
+   ],
+   "yaw": -0.02,
+   "scale": 0.927,
+   "size": [
+    0.6491526561489981,
+    0.6491526561489981
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -77.303,
+    0,
+    -23.983
+   ],
+   "yaw": 0.623,
+   "scale": 0.947,
+   "size": [
+    0.6629859735388052,
+    0.6629859735388052
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -17.492,
+    0,
+    -77.692
+   ],
+   "yaw": -0.582,
+   "scale": 0.893,
+   "size": [
+    0.625345849602546,
+    0.625345849602546
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -79.548,
+    0,
+    -17.003
+   ],
+   "yaw": 0.462,
+   "scale": 0.827,
+   "size": [
+    0.5790307897442,
+    0.5790307897442
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -11.712,
+    0,
+    -82.556
+   ],
+   "yaw": 1.237,
+   "scale": 1.144,
+   "size": [
+    0.8011315984314352,
+    0.8011315984314352
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -78.522,
+    0,
+    -11.141
+   ],
+   "yaw": 1.694,
+   "scale": 0.915,
+   "size": [
+    0.9151120323763398,
+    0.9151120323763398
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -5.792,
+    0,
+    -79.02
+   ],
+   "yaw": 1.17,
+   "scale": 0.873,
+   "size": [
+    0.611323168708363,
+    0.611323168708363
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -75.269,
+    0,
+    -5.144
+   ],
+   "yaw": -1.206,
+   "scale": 0.954,
+   "size": [
+    0.6678378515633486,
+    0.6678378515633486
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    0.81,
+    0,
+    -78.233
+   ],
+   "yaw": -0.906,
+   "scale": 1.088,
+   "size": [
+    0.7613761181947863,
+    0.7613761181947863
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -80.642,
+    0,
+    0.701
+   ],
+   "yaw": 0.766,
+   "scale": 0.887,
+   "size": [
+    0.6211054382323349,
+    0.6211054382323349
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    6.555,
+    0,
+    -83.761
+   ],
+   "yaw": -0.431,
+   "scale": 0.983,
+   "size": [
+    0.6877927661812951,
+    0.6877927661812951
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -78.402,
+    0,
+    6.609
+   ],
+   "yaw": -1.066,
+   "scale": 1.06,
+   "size": [
+    1.0602621036495143,
+    1.0602621036495143
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    12.109,
+    0,
+    -77.73
+   ],
+   "yaw": 2.61,
+   "scale": 0.959,
+   "size": [
+    0.958503871823818,
+    0.958503871823818
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -79.136,
+    0,
+    12.224
+   ],
+   "yaw": -2.226,
+   "scale": 0.899,
+   "size": [
+    0.8991694004085294,
+    0.8991694004085294
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    18.599,
+    0,
+    -76.849
+   ],
+   "yaw": 0.003,
+   "scale": 1.08,
+   "size": [
+    1.0800507722327475,
+    1.0800507722327475
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -78.889,
+    0,
+    18.593
+   ],
+   "yaw": -0.292,
+   "scale": 1.127,
+   "size": [
+    0.7887332268383404,
+    0.7887332268383404
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    24.531,
+    0,
+    -83.67
+   ],
+   "yaw": -2.847,
+   "scale": 1.073,
+   "size": [
+    1.0729236225456633,
+    1.0729236225456633
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -76.76,
+    0,
+    24.344
+   ],
+   "yaw": -2.503,
+   "scale": 0.821,
+   "size": [
+    0.5744676817662673,
+    0.5744676817662673
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    30.855,
+    0,
+    -75.358
+   ],
+   "yaw": -1.88,
+   "scale": 1.112,
+   "size": [
+    0.7780820058657889,
+    0.7780820058657889
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -79.089,
+    0,
+    30.073
+   ],
+   "yaw": -0.933,
+   "scale": 0.91,
+   "size": [
+    0.6370225232537252,
+    0.6370225232537252
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    36.877,
+    0,
+    -79.198
+   ],
+   "yaw": -2.856,
+   "scale": 0.927,
+   "size": [
+    0.6489934160446685,
+    0.6489934160446685
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -77.833,
+    0,
+    36.272
+   ],
+   "yaw": 1.417,
+   "scale": 1.109,
+   "size": [
+    0.7763436674849072,
+    0.7763436674849072
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    42.096,
+    0,
+    -82.171
+   ],
+   "yaw": 0.24,
+   "scale": 1.125,
+   "size": [
+    0.787396760954783,
+    0.787396760954783
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -74.81,
+    0,
+    42.942
+   ],
+   "yaw": -1.494,
+   "scale": 1.114,
+   "size": [
+    0.779938320477418,
+    0.779938320477418
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    48.801,
+    0,
+    -77.344
+   ],
+   "yaw": 1.006,
+   "scale": 1.064,
+   "size": [
+    0.7450306619181157,
+    0.7450306619181157
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -77.978,
+    0,
+    48.444
+   ],
+   "yaw": -0.107,
+   "scale": 1.093,
+   "size": [
+    0.7649784594356223,
+    0.7649784594356223
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    54.521,
+    0,
+    -83.37
+   ],
+   "yaw": 2.856,
+   "scale": 0.835,
+   "size": [
+    0.8349795039500345,
+    0.8349795039500345
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -77.027,
+    0,
+    54.97
+   ],
+   "yaw": 1.026,
+   "scale": 0.871,
+   "size": [
+    0.6094819102072114,
+    0.6094819102072114
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    60.582,
+    0,
+    -82.188
+   ],
+   "yaw": 0.295,
+   "scale": 1.053,
+   "size": [
+    0.7371405235499591,
+    0.7371405235499591
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -75.591,
+    0,
+    60.443
+   ],
+   "yaw": -1.943,
+   "scale": 1.027,
+   "size": [
+    0.7191412887917332,
+    0.7191412887917332
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    66.409,
+    0,
+    -77.503
+   ],
+   "yaw": -2.347,
+   "scale": 1.159,
+   "size": [
+    0.811496293642362,
+    0.811496293642362
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -78.79,
+    0,
+    66.044
+   ],
+   "yaw": 0.356,
+   "scale": 1.147,
+   "size": [
+    1.147485265460412,
+    1.147485265460412
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    72.806,
+    0,
+    -75.238
+   ],
+   "yaw": -0.925,
+   "scale": 1.217,
+   "size": [
+    1.2172467292163214,
+    1.2172467292163214
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -79.692,
+    0,
+    72.225
+   ],
+   "yaw": 1.168,
+   "scale": 0.845,
+   "size": [
+    0.5915148212631177,
+    0.5915148212631177
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -1.5,
+    0,
+    -28
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    1.6,
+    0,
+    -27.4
+   ],
+   "yaw": 0.2,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -25.5,
+    0,
+    -17
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    -22.4,
+    0,
+    -16.4
+   ],
+   "yaw": 0.2,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    46.5,
+    0,
+    -9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    49.6,
+    0,
+    -8.4
+   ],
+   "yaw": 0.2,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -49.5,
+    0,
+    -41
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    -46.4,
+    0,
+    -40.4
+   ],
+   "yaw": 0.2,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    22.5,
+    0,
+    -37
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    25.6,
+    0,
+    -36.4
+   ],
+   "yaw": 0.2,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    -25,
+    0,
+    -5
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -26.6,
+    0,
+    -5
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -24,
+    0,
+    -6.4
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    47,
+    0,
+    -33
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    45.4,
+    0,
+    -33
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    48,
+    0,
+    -34.4
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    -49,
+    0,
+    -21
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -50.6,
+    0,
+    -21
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -48,
+    0,
+    -22.4
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    23,
+    0,
+    -14
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    21.4,
+    0,
+    -14
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    24,
+    0,
+    -15.4
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -60,
+    0,
+    62
+   ],
+   "yaw": 2.534,
+   "scale": 0.942,
+   "size": [
+    0.6593598337581911,
+    0.6593598337581911
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "barn",
+   "path": "res://assets/architecture/barn.gltf",
+   "pos": [
+    -60,
+    0,
+    69
+   ],
+   "yaw": 3.142,
+   "scale": 1,
+   "size": [
+    10,
+    8
+   ],
+   "hp": 85
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -36,
+    0,
+    62
+   ],
+   "yaw": -2.741,
+   "scale": 1.008,
+   "size": [
+    1.0079846232119183,
+    1.0079846232119183
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "cottage",
+   "path": "res://assets/architecture/cottage.gltf",
+   "pos": [
+    -36,
+    0,
+    69
+   ],
+   "yaw": 3.142,
+   "scale": 1,
+   "size": [
+    10,
+    8
+   ],
+   "hp": 105
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -12,
+    0,
+    62
+   ],
+   "yaw": 1.746,
+   "scale": 0.947,
+   "size": [
+    0.6628772154207315,
+    0.6628772154207315
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "barn",
+   "path": "res://assets/architecture/barn.gltf",
+   "pos": [
+    -12,
+    0,
+    69
+   ],
+   "yaw": 3.142,
+   "scale": 1,
+   "size": [
+    10,
+    8
+   ],
+   "hp": 85
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    12,
+    0,
+    62
+   ],
+   "yaw": 2.834,
+   "scale": 1.041,
+   "size": [
+    0.728417040351819,
+    0.728417040351819
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "manor",
+   "path": "res://assets/architecture/manor.gltf",
+   "pos": [
+    12,
+    0,
+    69
+   ],
+   "yaw": 3.142,
+   "scale": 1,
+   "size": [
+    10,
+    8
+   ],
+   "hp": 140
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    36,
+    0,
+    62
+   ],
+   "yaw": -1.265,
+   "scale": 1.042,
+   "size": [
+    1.0417611248132594,
+    1.0417611248132594
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "barn",
+   "path": "res://assets/architecture/barn.gltf",
+   "pos": [
+    36,
+    0,
+    69
+   ],
+   "yaw": 3.142,
+   "scale": 1,
+   "size": [
+    10,
+    8
+   ],
+   "hp": 85
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    60,
+    0,
+    62
+   ],
+   "yaw": 2.152,
+   "scale": 1.201,
+   "size": [
+    0.8408457253792075,
+    0.8408457253792075
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "barn",
+   "path": "res://assets/architecture/barn.gltf",
+   "pos": [
+    60,
+    0,
+    69
+   ],
+   "yaw": 3.142,
+   "scale": 1,
+   "size": [
+    10,
+    8
+   ],
+   "hp": 85
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -71.731,
+    0,
+    80.56
+   ],
+   "yaw": -2.087,
+   "scale": 1.051,
+   "size": [
+    1.0512426471713552,
+    1.0512426471713552
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    77.216,
+    0,
+    -71.926
+   ],
+   "yaw": -0.536,
+   "scale": 1.151,
+   "size": [
+    1.1514816002961152,
+    1.1514816002961152
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -65.455,
+    0,
+    77.982
+   ],
+   "yaw": 2.81,
+   "scale": 1.114,
+   "size": [
+    0.7797061110830784,
+    0.7797061110830784
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    76.312,
+    0,
+    -65.638
+   ],
+   "yaw": -0.411,
+   "scale": 1.202,
+   "size": [
+    0.8414967246708575,
+    0.8414967246708575
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -59.515,
+    0,
+    83.239
+   ],
+   "yaw": 0.968,
+   "scale": 0.855,
+   "size": [
+    0.5982322464742973,
+    0.5982322464742973
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    78.922,
+    0,
+    -59.912
+   ],
+   "yaw": 1.131,
+   "scale": 1.068,
+   "size": [
+    1.0675434941985402,
+    1.0675434941985402
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -53.542,
+    0,
+    75.527
+   ],
+   "yaw": 1.524,
+   "scale": 1.165,
+   "size": [
+    0.8152801681808057,
+    0.8152801681808057
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    78.413,
+    0,
+    -53.977
+   ],
+   "yaw": 0.822,
+   "scale": 1.149,
+   "size": [
+    1.149228087259339,
+    1.149228087259339
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -47.958,
+    0,
+    80.59
+   ],
+   "yaw": -2.779,
+   "scale": 0.974,
+   "size": [
+    0.9743978881061229,
+    0.9743978881061229
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    74.92,
+    0,
+    -47.929
+   ],
+   "yaw": -0.111,
+   "scale": 0.88,
+   "size": [
+    0.8796928825042836,
+    0.8796928825042836
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -41.753,
+    0,
+    76.309
+   ],
+   "yaw": 1.46,
+   "scale": 0.903,
+   "size": [
+    0.6323084939691156,
+    0.6323084939691156
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    74.719,
+    0,
+    -41.112
+   ],
+   "yaw": 0.341,
+   "scale": 0.831,
+   "size": [
+    0.5814829343172941,
+    0.5814829343172941
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -35.423,
+    0,
+    82.074
+   ],
+   "yaw": -0.627,
+   "scale": 1.151,
+   "size": [
+    0.8057018057046816,
+    0.8057018057046816
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    77.794,
+    0,
+    -35.392
+   ],
+   "yaw": -1.364,
+   "scale": 1.07,
+   "size": [
+    0.748865514419364,
+    0.748865514419364
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -29.661,
+    0,
+    79.766
+   ],
+   "yaw": 2.603,
+   "scale": 0.847,
+   "size": [
+    0.593043002477985,
+    0.593043002477985
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    80.708,
+    0,
+    -29.075
+   ],
+   "yaw": -0.014,
+   "scale": 0.869,
+   "size": [
+    0.6083567130245114,
+    0.6083567130245114
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -23.773,
+    0,
+    75.794
+   ],
+   "yaw": -1.357,
+   "scale": 1.026,
+   "size": [
+    0.7178949883098412,
+    0.7178949883098412
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    74.945,
+    0,
+    -23.254
+   ],
+   "yaw": 0.139,
+   "scale": 1.023,
+   "size": [
+    1.0230866323309764,
+    1.0230866323309764
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -17.81,
+    0,
+    76.027
+   ],
+   "yaw": -2.142,
+   "scale": 0.899,
+   "size": [
+    0.629165803166837,
+    0.629165803166837
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    77.003,
+    0,
+    -17.64
+   ],
+   "yaw": -1.763,
+   "scale": 0.991,
+   "size": [
+    0.9908738697999979,
+    0.9908738697999979
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    -11.798,
+    0,
+    78.899
+   ],
+   "yaw": -2.631,
+   "scale": 1.193,
+   "size": [
+    1.192851664633438,
+    1.192851664633438
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    74.716,
+    0,
+    -11.825
+   ],
+   "yaw": 0.497,
+   "scale": 1.141,
+   "size": [
+    1.1414774962419987,
+    1.1414774962419987
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    -5.74,
+    0,
+    82.103
+   ],
+   "yaw": -1.269,
+   "scale": 1.031,
+   "size": [
+    0.7217039012538764,
+    0.7217039012538764
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    77.484,
+    0,
+    -5.836
+   ],
+   "yaw": -1.535,
+   "scale": 0.897,
+   "size": [
+    0.6278237967566422,
+    0.6278237967566422
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    0.352,
+    0,
+    78.63
+   ],
+   "yaw": -1.077,
+   "scale": 1.225,
+   "size": [
+    1.2254669413733852,
+    1.2254669413733852
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    74.092,
+    0,
+    0.534
+   ],
+   "yaw": -0.463,
+   "scale": 0.912,
+   "size": [
+    0.91229277028271,
+    0.91229277028271
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    6.913,
+    0,
+    76.108
+   ],
+   "yaw": 1.467,
+   "scale": 1.194,
+   "size": [
+    0.8360723085145867,
+    0.8360723085145867
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    76.368,
+    0,
+    6.754
+   ],
+   "yaw": -0.437,
+   "scale": 1.103,
+   "size": [
+    1.1031250793031635,
+    1.1031250793031635
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    12.165,
+    0,
+    81.309
+   ],
+   "yaw": -2.994,
+   "scale": 0.979,
+   "size": [
+    0.6849851404010171,
+    0.6849851404010171
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    76.951,
+    0,
+    12.59
+   ],
+   "yaw": 2.721,
+   "scale": 0.967,
+   "size": [
+    0.9665306559709949,
+    0.9665306559709949
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    18.869,
+    0,
+    79.063
+   ],
+   "yaw": -2.023,
+   "scale": 1.031,
+   "size": [
+    1.031234243369997,
+    1.031234243369997
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    80.182,
+    0,
+    18.556
+   ],
+   "yaw": 1.127,
+   "scale": 1.229,
+   "size": [
+    1.2286007240924546,
+    1.2286007240924546
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    24.906,
+    0,
+    77.508
+   ],
+   "yaw": 0.236,
+   "scale": 0.883,
+   "size": [
+    0.8831050708391919,
+    0.8831050708391919
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    75.471,
+    0,
+    24.772
+   ],
+   "yaw": -2.474,
+   "scale": 0.907,
+   "size": [
+    0.9065328022487604,
+    0.9065328022487604
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    30.223,
+    0,
+    80.158
+   ],
+   "yaw": 2.966,
+   "scale": 0.971,
+   "size": [
+    0.6799655356225461,
+    0.6799655356225461
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    74.335,
+    0,
+    30.799
+   ],
+   "yaw": 1.392,
+   "scale": 0.943,
+   "size": [
+    0.9429989448880944,
+    0.9429989448880944
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    36.66,
+    0,
+    83.545
+   ],
+   "yaw": -2.597,
+   "scale": 0.909,
+   "size": [
+    0.9089162620176384,
+    0.9089162620176384
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    74.907,
+    0,
+    36.982
+   ],
+   "yaw": 1.703,
+   "scale": 0.889,
+   "size": [
+    0.6222028730975373,
+    0.6222028730975373
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    42.39,
+    0,
+    81.567
+   ],
+   "yaw": -0.046,
+   "scale": 0.985,
+   "size": [
+    0.9851459759969796,
+    0.9851459759969796
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    75.413,
+    0,
+    42.341
+   ],
+   "yaw": -2.24,
+   "scale": 0.968,
+   "size": [
+    0.6776460450681485,
+    0.6776460450681485
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    48.888,
+    0,
+    80.02
+   ],
+   "yaw": 1.48,
+   "scale": 0.924,
+   "size": [
+    0.923766852584513,
+    0.923766852584513
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    76.525,
+    0,
+    48.194
+   ],
+   "yaw": -2.136,
+   "scale": 1.145,
+   "size": [
+    0.8016949572794754,
+    0.8016949572794754
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    54.282,
+    0,
+    82.999
+   ],
+   "yaw": -2.561,
+   "scale": 1.127,
+   "size": [
+    1.1272802296561304,
+    1.1272802296561304
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    78.804,
+    0,
+    54.396
+   ],
+   "yaw": -1.68,
+   "scale": 0.847,
+   "size": [
+    0.5925551127314141,
+    0.5925551127314141
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    60.118,
+    0,
+    82.896
+   ],
+   "yaw": 2.669,
+   "scale": 0.93,
+   "size": [
+    0.6506617737858055,
+    0.6506617737858055
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    76.753,
+    0,
+    60.557
+   ],
+   "yaw": -2.583,
+   "scale": 0.82,
+   "size": [
+    0.5743129853692719,
+    0.5743129853692719
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    66.168,
+    0,
+    79.867
+   ],
+   "yaw": -0.115,
+   "scale": 1.174,
+   "size": [
+    0.8215876070964181,
+    0.8215876070964181
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    80.406,
+    0,
+    66.898
+   ],
+   "yaw": -1.866,
+   "scale": 0.884,
+   "size": [
+    0.8835818191202751,
+    0.8835818191202751
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "poplar",
+   "path": "res://assets/props/poplar.gltf",
+   "pos": [
+    72.862,
+    0,
+    83.682
+   ],
+   "yaw": -0.208,
+   "scale": 0.883,
+   "size": [
+    0.6180272280273352,
+    0.6180272280273352
+   ],
+   "hp": 24
+  },
+  {
+   "asset": "apple",
+   "path": "res://assets/props/apple.gltf",
+   "pos": [
+    75.611,
+    0,
+    72.75
+   ],
+   "yaw": 1.261,
+   "scale": 1.227,
+   "size": [
+    1.2270129344125444,
+    1.2270129344125444
+   ],
+   "hp": 25
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    1.5,
+    0,
+    28
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    -1.6,
+    0,
+    27.4
+   ],
+   "yaw": 0.2,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    25.5,
+    0,
+    17
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    22.4,
+    0,
+    16.4
+   ],
+   "yaw": 0.2,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -46.5,
+    0,
+    9
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    -49.6,
+    0,
+    8.4
+   ],
+   "yaw": 0.2,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    49.5,
+    0,
+    41
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    46.4,
+    0,
+    40.4
+   ],
+   "yaw": 0.2,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "wall",
+   "path": "res://assets/architecture/wall.gltf",
+   "pos": [
+    -22.5,
+    0,
+    37
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.55
+   ],
+   "hp": 45
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    -25.6,
+    0,
+    36.4
+   ],
+   "yaw": 0.2,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    25,
+    0,
+    5
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    26.6,
+    0,
+    5
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    24,
+    0,
+    6.4
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    -47,
+    0,
+    33
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -45.4,
+    0,
+    33
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -48,
+    0,
+    34.4
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    49,
+    0,
+    21
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    50.6,
+    0,
+    21
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    48,
+    0,
+    22.4
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "hay",
+   "path": "res://assets/architecture/hay.gltf",
+   "pos": [
+    -23,
+    0,
+    14
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "hp": 18
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -21.4,
+    0,
+    14
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "fence",
+   "path": "res://assets/architecture/fence.gltf",
+   "pos": [
+    -24,
+    0,
+    15.4
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    5,
+    0.42
+   ],
+   "hp": 14
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    5,
+    0,
+    -6
+   ],
+   "yaw": 0.17,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    5.6,
+    0,
+    -4.6
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    8,
+    0,
+    -6
+   ],
+   "yaw": 0.17,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    8.6,
+    0,
+    -4.6
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    -6,
+    0,
+    6
+   ],
+   "yaw": 0.17,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -5.4,
+    0,
+    7.4
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  },
+  {
+   "asset": "crate",
+   "path": "res://assets/architecture/crate.gltf",
+   "pos": [
+    -9,
+    0,
+    6
+   ],
+   "yaw": 0.17,
+   "scale": 1,
+   "size": [
+    1.3,
+    1.3
+   ],
+   "hp": 12
+  },
+  {
+   "asset": "barrel",
+   "path": "res://assets/architecture/barrel.gltf",
+   "pos": [
+    -8.4,
+    0,
+    7.4
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "size": [
+    1,
+    1
+   ],
+   "hp": 10
+  }
+ ],
+ "markers": [
+  {
+   "kind": "spawn",
+   "pos": [
+    0,
+    0,
+    54.0
+   ],
+   "yaw": 3.141592653589793
+  },
+  {
+   "kind": "spawn",
+   "pos": [
+    -24,
+    0,
+    52.0
+   ],
+   "yaw": 3.141592653589793
+  },
+  {
+   "kind": "spawn",
+   "pos": [
+    24,
+    0,
+    52.0
+   ],
+   "yaw": 3.141592653589793
+  },
+  {
+   "kind": "spawn",
+   "pos": [
+    -48,
+    0,
+    50.0
+   ],
+   "yaw": 3.141592653589793
+  },
+  {
+   "kind": "spawn",
+   "pos": [
+    48,
+    0,
+    50.0
+   ],
+   "yaw": 3.141592653589793
+  },
+  {
+   "kind": "spawn",
+   "pos": [
+    0,
+    0,
+    -54.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "kind": "spawn",
+   "pos": [
+    -24,
+    0,
+    -52.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "kind": "spawn",
+   "pos": [
+    24,
+    0,
+    -52.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "kind": "spawn",
+   "pos": [
+    -48,
+    0,
+    -50.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "kind": "spawn",
+   "pos": [
+    48,
+    0,
+    -50.0
+   ],
+   "yaw": 0.0
+  }
+ ],
+ "map": {
+  "rect": [
+   -72,
+   -72,
+   144,
+   144
+  ]
+ },
+ "lighting": {
+  "sun": [
+   -32,
+   -48,
+   0
+  ],
+  "energy": 2.2,
+  "fog": 0.0027
+ }
+}
