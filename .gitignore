@@ -4,4 +4,8 @@ build/
 __pycache__/
 *.log
 *.tmp
+music/*
+!music/.gdignore
+!music/README.md
+renders/android*.png
 

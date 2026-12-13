@@ -18,11 +18,18 @@ var fx
 var env = Environment.new()
 var sun = DirectionalLight3D.new()
 var state = "load"
+var russian=false
+func loc(key): return ui.loc(key)
+
 var choice = 1
 var look = PI
 var pitch = 0.0
 var zoom = false
 var shake = 0.0
+var kick=0.
+var damage=0
+var rings=[]
+const SKILL=Vector2(1114,548)
 var red = 0.0
 var hit_timer = 0.0
 var message = ""
@@ -47,9 +54,18 @@ var collapses = {}
 var meter = 0
 var smoke_tick=0.
 var free_cam = false
+var touch = false
+var fingers = {}
+var stick = Vector2.ZERO
+const STICK = Vector2(158,641)
+const FIRE = Vector2(1270,653)
+const SCOPE = Vector2(1114,694)
+const PAUSE = Vector2(70,62)
+var portable = OS.has_feature("web") or OS.has_feature("android")
 
 func _ready():
 	var args = OS.get_cmdline_user_args()
+	touch=OS.has_feature("android") or DisplayServer.is_touchscreen_available() or args.has("--touch")
 	test=args.has("--autotest")
 	tour=args.has("--tour")
 	if test or tour:
@@ -68,10 +84,11 @@ func _ready():
 	await get_tree().process_frame
 	await get_tree().process_frame
 	sound.setup()
-	low="UHD" in RenderingServer.get_video_adapter_name() or args.has("--low")
+	low=portable or "UHD" in RenderingServer.get_video_adapter_name() or args.has("--low")
 	if args.has("--high"): low=false
 	var cfg = ConfigFile.new()
 	if cfg.load(CFG)==OK and not (test or tour):
+		russian=cfg.get_value("game","russian",false)
 		choice=cfg.get_value("game","choice",1)
 		sound.songs=cfg.get_value("game","songs",true)
 		sound.muted=cfg.get_value("game","muted",false)
@@ -91,7 +108,7 @@ func _ready():
 func save():
 	if test or tour: return
 	var cfg = ConfigFile.new()
-	var data = {choice=choice,songs=sound.songs,muted=sound.muted,low=low,sensitivity=sensitivity,won=won,launched=launched}
+	var data = {russian=russian,choice=choice,songs=sound.songs,muted=sound.muted,low=low,sensitivity=sensitivity,won=won,launched=launched}
 	for key in data: cfg.set_value("game",key,data[key])
 	cfg.save(CFG)
 
@@ -129,10 +146,10 @@ func lighting():
 	quality()
 
 func quality():
-	env.glow_enabled=not low
+	env.glow_enabled=not low and not portable
 	sun.directional_shadow_max_distance=52 if low else 115
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if low else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	get_viewport().msaa_3d=Viewport.MSAA_DISABLED if low else Viewport.MSAA_2X
+	get_viewport().msaa_3d=Viewport.MSAA_DISABLED if low or portable else Viewport.MSAA_2X
 	get_viewport().scaling_3d_scale=.74 if low else 1.0
 
 func xyz(p,h=0.0): return Vector3(p.x,h,p.y)
@@ -160,6 +177,21 @@ func build():
 				m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				if not m.name.begins_with("Forest"): m.visibility_range_end=46
 	for u in sim.units: cars.append(vehicle(u))
+	for z in sim.zones:
+		var ring=MeshInstance3D.new()
+		var mesh=TorusMesh.new()
+		mesh.outer_radius=MatchSim.RADIUS+.12
+		mesh.inner_radius=MatchSim.RADIUS-.12
+		mesh.rings=64
+		mesh.ring_segments=6
+		ring.mesh=mesh
+		ring.position=xyz(z.pos,.11)
+		ring.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var m=StandardMaterial3D.new()
+		m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		ring.material_override=m
+		stage.add_child(ring)
+		rings.append(ring)
 	reset_fx()
 
 func reset_fx():
@@ -173,8 +205,7 @@ func vehicle(u):
 	var turret = obj.find_child("Turret*",true,false)
 	var tip = obj.find_child("MARK_Muzzle*",true,false)
 	var wheels = obj.find_children("Wheel*","Node3D",true,false)
-	var paints = ["079caa","248ebc","27ab94","337ead","0d8588","d43c27","e55319","b82036","de3225","a91e33"]
-	var finishes={"Brass":"ce8840","Alloy":"a69a87","Tread":"534c43","Saffron":"ffb62e","Leather":"875638"}
+	var paints = ["419da3","448ca3","4b9b8a","427d95","328583","bb4734","bf5531","a53834","bf4135","9e3e32"]
 	for m in obj.find_children("*","MeshInstance3D",true,false):
 		if not m.mesh: continue
 		if m.name.begins_with("Wheel"):
@@ -183,13 +214,10 @@ func vehicle(u):
 		for i in m.mesh.get_surface_count():
 			var mat = m.get_active_material(i)
 			if not mat: continue
-			if finishes.has(mat.resource_name): mat.albedo_color=Color(finishes[mat.resource_name])
-			if mat.resource_name.begins_with("Team"):
+			if mat.resource_name=="TeamPaint" or mat.resource_name=="FieldPaint":
 				var cp = mat.duplicate()
-				if mat.resource_name.begins_with("TeamGlow"):
-					cp.emission=Color("ff3010" if u.team else "18eeff")
-					cp.albedo_color=cp.emission
-				else: cp.albedo_color=Color(paints[u.id])
+				if mat.resource_name=="TeamPaint": cp.albedo_color=Color(paints[u.id])
+				else: cp.albedo_color=Color(["e0ebdf","f9f9ee","dacfb3","eee4cd","cad6cf","f3cab1","ffd6ae","dbbda7","e9c5b7","cfb4a1"][u.id])
 				m.set_surface_override_material(i,cp)
 	var shade = MeshInstance3D.new()
 	var sm = PlaneMesh.new()
@@ -203,8 +231,15 @@ func vehicle(u):
 	obj.add_child(shade)
 	return {body=obj,head=turret,tip=tip,wheels=wheels,recoil=0.,home=turret.position if turret else Vector3.ZERO}
 
+func update_title():
+	get_window().title="Танчики — Янтарная долина" if russian else "Tanchiki — Amber Valley"
+
 func menu():
+	update_title()
 	state="menu"
+	sound.lobby()
+	for ring in rings: ring.visible=false
+	clear_touches()
 	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 	if sim.clock>0: reset_world()
 	for i in cars.size(): cars[i].body.visible=i==0
@@ -244,6 +279,7 @@ func reset_world():
 	last_visible.clear()
 	feed.clear()
 	reset_fx()
+	kick=0.
 	shake=0.
 	red=0.
 	hit_timer=0.
@@ -256,18 +292,54 @@ func reset_world():
 	message_t=0.
 
 func start():
+	clear_touches()
 	reset_world()
 	state="play"
-	notify("Уничтожьте все красные машины",3.0)
+	if sound.index<0 and sound.playlist.size()>0: sound.index=launched%sound.playlist.size()-1
+	sound.next_song()
+	notify(loc("Захватывайте круги  •  Цель — 420 очков"),4.0)
 	set_capture()
 	sync_cars(0.)
 	camera(0.,true)
 	save()
 
 func set_capture():
-	if not (test or tour): Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	if not (test or tour or touch): Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+
+func clear_touches():
+	fingers.clear()
+	stick=Vector2.ZERO
+
+func mobile_input(e):
+	touch=true
+	if e is InputEventScreenTouch:
+		if not e.pressed or e.canceled:
+			if fingers.get(e.index,"")=="drive": stick=Vector2.ZERO
+			fingers.erase(e.index)
+			return
+		if state!="play":
+			action(ui.pick(e.position))
+			return
+		var pt=e.position
+		if pt.distance_to(PAUSE)<53:
+			pause_game()
+			return
+		if pt.distance_to(FIRE)<95: fingers[e.index]="fire"
+		elif pt.distance_to(SKILL)<65: fingers[e.index]="skill"
+		elif pt.distance_to(SCOPE)<68: fingers[e.index]="zoom"
+		elif pt.x<410 and pt.y>385 and not fingers.values().has("drive"):
+			fingers[e.index]="drive"
+			stick=((pt-STICK)/96.).limit_length()
+		else: fingers[e.index]="aim"
+	elif state=="play":
+		var role=fingers.get(e.index,"")
+		if role=="drive": stick=((e.position-STICK)/96.).limit_length()
+		if role in ["aim","fire","zoom"]:
+			look-=e.relative.x*.0053*sensitivity*(.55 if zoom else 1.)
+			pitch=clampf(pitch+e.relative.y*.012,-2.1,3.8)
 
 func pause_game():
+	clear_touches()
 	if state=="play":
 		state="pause"
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
@@ -277,9 +349,19 @@ func pause_game():
 
 func _notification(what):
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and state=="play" and not (tour or test): pause_game()
+	if what==NOTIFICATION_WM_GO_BACK_REQUEST:
+		if state in ["play","pause"]: pause_game()
+		elif state=="end": menu()
+		else: get_tree().quit()
 
 func _input(e):
 	if state=="load" or test or tour: return
+	if e is InputEventScreenTouch or e is InputEventScreenDrag:
+		mobile_input(e)
+		return
+	if e is InputEventMouseButton and e.pressed:
+		touch=false
+		if state=="play" and Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED: set_capture()
 	if e is InputEventMouseMotion and state=="play":
 		look-=e.relative.x*.003*sensitivity*(.55 if zoom else 1.)
 		pitch=clampf(pitch+e.relative.y*.008,-2.1,3.8)
@@ -313,6 +395,11 @@ func action(key):
 	if key=="": return
 	sound.play("select",-14)
 	match key:
+		"lang":
+			russian=not russian
+			update_title()
+			message_t=0.
+			feed.clear()
 		"play": start()
 		"resume": pause_game()
 		"menu": menu()
@@ -329,10 +416,12 @@ func action(key):
 func key_down(a,b): return Input.is_physical_key_pressed(a) or Input.is_physical_key_pressed(b)
 
 func controls():
-	zoom=Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	zoom=Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) or fingers.values().has("zoom")
 	var gas = float(key_down(KEY_W,KEY_UP))-.73*float(key_down(KEY_S,KEY_DOWN))
 	var turn = float(key_down(KEY_A,KEY_LEFT))-float(key_down(KEY_D,KEY_RIGHT))
-	return {gas=gas,turn=turn,look=look,fire=Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_key_pressed(KEY_SPACE)}
+	if abs(stick.y)>.13: gas=-stick.y if stick.y<0 else -stick.y*.73
+	if abs(stick.x)>.15: turn=-stick.x
+	return {skill=fingers.values().has("skill") or Input.is_physical_key_pressed(KEY_E),gas=gas,turn=turn,look=look,fire=fingers.values().has("fire") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_key_pressed(KEY_SPACE)}
 
 func notify(s,t):
 	message=s
@@ -349,10 +438,18 @@ func handle():
 				var c=cars[e[1]]
 				var u=sim.units[e[1]]
 				if c.tip: p=c.tip.global_position
-				fx.flash(p,FX.COLORS[u.team],.87)
-				c.recoil=.32
-				if u.id==sim.human: shake=.11
-				sound.play("pulse",gain,1.18-u.kind*.19,pan)
+				var force=.74+u.kind*.24
+				fx.flash(p,"ffbc62",force)
+				fx.smoke(p,.52*force)
+				c.recoil=force*.35
+				if u.id==sim.human:
+					shake=.16*force
+					kick=.69*force
+					sound.duck=5.
+					sound.play("shot%d"%u.kind,-3.3,randf_range(.965,1.04))
+				else:
+					if dist<24: shake=maxf(shake,.09*(1.-dist/24.))
+					sound.play("distant" if dist>43 else "shot%d"%u.kind,-10.-dist*.22,randf_range(.89,1.1),pan)
 			"hit","chip":
 				fx.explode(p,.51)
 				if e[0]=="chip" and sections.has(e[1]):
@@ -374,12 +471,16 @@ func handle():
 					if e[1]==sim.human:
 						red=.46
 						shake=.23
-					if e[3]==sim.human: hit_timer=.32
+					if e[3]==sim.human:
+						hit_timer=.48
+						damage=e[4]
 			"burst":
 				fx.explode(p,2.65)
-				sound.play("burst",gain+3,.92,pan)
+				sound.play("burst",minf(-4.,gain+1),.92,pan)
+				if dist<32: shake=maxf(shake,.37*(1.-dist/32.))
+				if e[3]==sim.human: notify(loc("Машина выбита    +7"),1.6)
 				var u = sim.units[e[1]]
-				feed.push_front([sim.units[e[3]].nick+"   ›   "+u.nick,4.,1-u.team])
+				feed.push_front([loc(sim.units[e[3]].nick)+"   ›   "+loc(u.nick),4.,1-u.team])
 				if feed.size()>3: feed.pop_back()
 			"break":
 				var prop = sim.props[e[1]]
@@ -387,12 +488,20 @@ func handle():
 				fx.explode(p,2.8 if prop.house else 1.05,not prop.heavy)
 				sound.play("break",gain-1,.72 if prop.house else 1.17,pan)
 				collapses[e[1]]=0.
-			"swap":
+			"return":
 				look=sim.units[e[1]].aim
-				notify("Управление передано  /  "+sim.units[e[1]].nick,2.6)
+				pitch=0.
+				notify(loc("Снова в бою   •   Защита на 2,5 с"),2.4)
+			"capture":
+				notify(loc("Точка ")+sim.zones[e[1]].label+(loc(" наша") if e[3]==0 else loc(" у соперника")),2.)
+			"bonus": notify(loc("Двойные очки за точку ")+sim.zones[e[1]].label,3.)
+			"skill":
+				sound.play("break",-12,1.55)
+				notify(loc(MatchSim.SKILLS[choice])+loc("   •   Активно"),1.4)
 	sim.events.clear()
 	if sim.winner!=-1 and state=="play":
 		state="end"
+		clear_touches()
 		launched+=1
 		if sim.winner==0: won+=1
 		save()
@@ -424,6 +533,11 @@ func collapse(dt):
 
 func sync_cars(dt):
 	dust-=dt
+	for i in rings.size():
+		var z=sim.zones[i]
+		rings[i].visible=true
+		var col=[Overlay.CYAN,Overlay.RED,Overlay.GOLD][z.owner]
+		rings[i].material_override.albedo_color=col*(1.4+.55*sin(clock*7) if z.contested or sim.bonus==i else 1.15)
 	for u in sim.units:
 		var c = cars[u.id]
 		var body=c.body
@@ -431,7 +545,8 @@ func sync_cars(dt):
 		if u.hp<=0: continue
 		body.position=xyz(u.pos)
 		body.rotation.y=u.angle
-		body.rotation.x=.009*sin(clock*19)*abs(u.speed)*.1
+		body.rotation.x=.009*sin(clock*19)*abs(u.speed)*.1-c.recoil*.11*cos(u.aim-u.angle)
+		body.rotation.z=c.recoil*.09*sin(u.aim-u.angle)
 		c.recoil=move_toward(c.recoil,0.,dt*1.65)
 		if c.head:
 			c.head.rotation.y=u.aim-u.angle
@@ -455,11 +570,11 @@ func camera(dt,snap=false):
 	var dir = xyz(sim.fwd(look))
 	var pos = xyz(u.pos)
 	cam.fov=lerpf(cam.fov,43. if zoom else 62.,1. if snap else 1-exp(-11*dt))
-	var dist=6.9 if zoom else 10.1
+	var dist=(6.9 if zoom else 10.1)+kick
 	cam.position=pos-dir*dist+Vector3.UP*((4.2 if zoom else 5.85)+pitch)
 	cam.look_at(pos+dir*(19 if zoom else 12)+Vector3.UP*1.1)
 	cam.h_offset=randf_range(-shake,shake)
-	cam.v_offset=randf_range(-shake,shake)
+	cam.v_offset=randf_range(-shake,shake)+kick*.31
 	for obj in last_visible: obj.visible=true
 	last_visible.clear()
 	var point = Vector2(cam.position.x,cam.position.z)
@@ -490,7 +605,7 @@ func _process(dt):
 	if state=="play":
 		var input = controls()
 		if test or tour: input={gas=1.,turn=0.,look=look,fire=true}
-		accumulator+=dt if not (test or tour) else (1./12. if frame<100 else .55)
+		accumulator+=dt if not (test or tour) else (1./12. if frame<100 else (.94 if test else .1))
 		while accumulator>=1./60. and sim.winner==-1:
 			sim.step(1./60.,input,test and frame>70)
 			accumulator-=1./60.
@@ -502,7 +617,8 @@ func _process(dt):
 		collapse(dt)
 		message_t-=dt
 		for line in feed: line[1]-=dt
-		shake=move_toward(shake,0,dt*.81)
+		kick*=exp(-dt*9.)
+		shake=move_toward(shake,0,dt*1.12)
 		red=maxf(0,red-dt)
 		hit_timer=maxf(0,hit_timer-dt)
 	if state in ["menu","play"]: camera(dt)
@@ -558,7 +674,7 @@ func testing():
 		if frame==124: get_tree().quit()
 		return
 	if state=="end":
-		record("winner %d left %s time %.1f stats %s" % [sim.winner,sim.score,sim.clock,sim.stats])
+		record("winner %d points %s time %.1f stats %s" % [sim.winner,sim.points,sim.clock,sim.stats])
 		shot("08_result")
 		set_process(false)
 		await get_tree().process_frame

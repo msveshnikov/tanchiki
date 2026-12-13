@@ -8,7 +8,16 @@ const COOLDOWN = [1.05,1.52,2.1]
 const POWER = [19,29,43]
 const TURN = [2.4,1.95,1.55]
 const LIMIT = 70.0
-const ROUND = 180.0
+const ROUND = 240.0
+const GOAL = 420
+const RADIUS = 8.5
+const SKILLS = ["Рывок","Темп","Щит"]
+const DURATION = [4.5,5.,4.]
+var points = [0,0]
+var zones = []
+var bonus = -1
+var next_tick = 1
+var captures = 0
 var units = []
 var props = []
 var bolts = []
@@ -31,6 +40,8 @@ func cell(p): return Vector2i((p/2.0).round()).clamp(Vector2i(-35,-35),Vector2i(
 
 func setup(layout, population, choice, seed_value):
 	rng.seed = seed_value
+	for i in 3:
+		zones.append({pos=Vector2((i-1)*48,0),owner=-1,value=0.,contested=false,label="ABC"[i]})
 	grid.region = Rect2i(-35,-35,71,71)
 	grid.cell_size = Vector2(2,2)
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
@@ -53,7 +64,7 @@ func setup(layout, population, choice, seed_value):
 	for item in population.units:
 		var m = layout.markers[int(item.marker)]
 		var kind = choice if units.is_empty() else int(item.kind)
-		units.append({id=units.size(),nick=item.name,team=int(item.team),variant=int(item.variant),kind=kind,			pos=v2(m.pos),angle=m.yaw,aim=m.yaw,speed=0.0,hp=HEALTH[kind],cool=0.0,flash=0.0,			think=0.0,enemy=-1,way=v2(m.pos),err=0.0,stuck=0.0,back=0.0,shots=0,dist=0.0})
+		units.append({id=units.size(),nick=item.name,team=int(item.team),variant=int(item.variant),kind=kind,			pos=v2(m.pos),angle=m.yaw,aim=m.yaw,speed=0.0,hp=HEALTH[kind],cool=0.0,flash=0.0,			think=0.0,enemy=-1,way=v2(m.pos),err=0.0,stuck=0.0,back=0.0,shots=0,dist=0.0,home=v2(m.pos),heading=m.yaw,respawn=0.,guard=0.,active=0.,charge=0.,lane=[1,0,2,0,2][int(item.marker)%5]})
 
 func refresh_grid():
 	grid.fill_solid_region(grid.region,false)
@@ -87,17 +98,25 @@ func barrier(a,b):
 
 func plan(u):
 	var best = INF
+	var old=u.enemy
+	u.enemy=-1
 	for e in units:
 		if e.team==u.team or e.hp<=0: continue
 		var d = e.pos.distance_to(u.pos)
 		if d>=best+5: continue
 		if barrier(u.pos,e.pos)!=-1: d+=23
-		if e.id==u.enemy: d-=5
+		if e.id==old: d-=5
 		if d<best:
 			u.enemy=e.id
 			best=d
-	if u.enemy<0: return
-	var end = units[u.enemy].pos
+	var lane=u.lane
+	if u.id%5 in [1,2]:
+		if bonus>=0 and u.id%5==1+int(clock/45)%2: lane=bonus
+		elif zones[lane].owner==u.team and not zones[lane].contested:
+			lane=1 if zones[1].owner!=u.team else 2-lane
+	var end=zones[lane].pos+Vector2(0,2.7 if u.team==0 else -2.7)
+	if zones[lane].owner==u.team and best<30 and best>14 and not zones[lane].contested:
+		end=units[u.enemy].pos.lerp(end,.48)
 	var path = grid.get_point_path(cell(u.pos),cell(end),true)
 	u.way=path[mini(3,path.size()-1)] if path.size()>2 else end
 	u.think=rng.randf_range(.35,.68)
@@ -105,17 +124,17 @@ func plan(u):
 
 func ai(u,dt):
 	u.think-=dt
-	if u.think<=0 or u.enemy<0 or units[u.enemy].hp<=0: plan(u)
-	if u.enemy<0: return
-	var e = units[u.enemy]
-	var d = e.pos.distance_to(u.pos)
-	var aim = yaw(e.pos+fwd(e.angle)*e.speed*d/105.0-u.pos)+u.err
-	u.aim=rotate_toward(u.aim,aim,dt*2.2)
+	if u.think<=0 or (u.enemy>=0 and units[u.enemy].hp<=0): plan(u)
 	var move = yaw(u.way-u.pos)
-	var blocked = u.pos.distance_to(u.way)>1 and abs(angle_difference(move,aim))>.26
-	var ideal = [13,21,28][u.kind]
-	var gas = .84 if d>ideal or blocked else 0.0
-	if not blocked and d<8: gas=-.42
+	var aim=move
+	var d=INF
+	if u.enemy>=0:
+		var e=units[u.enemy]
+		d=e.pos.distance_to(u.pos)
+		aim=yaw(e.pos+fwd(e.angle)*e.speed*d/100.-u.pos)+u.err
+	u.aim=rotate_toward(u.aim,aim,dt*2.2)
+	var gas = .87 if u.pos.distance_to(u.way)>2.1 else 0.
+	if gas==0: move=u.angle
 	if u.back>0:
 		u.back-=dt
 		gas=-.68
@@ -134,7 +153,7 @@ func ai(u,dt):
 		u.cool+=rng.randf_range(.95,1.85)
 
 func drive(u,gas,dt):
-	u.speed=move_toward(u.speed,gas*SPEED[u.kind],dt*(20 if gas==0 else 13))
+	u.speed=move_toward(u.speed,gas*SPEED[u.kind]*(1.75 if u.active>0 and u.kind==0 else 1.),dt*(28 if gas==0 or u.active>0 else 16))
 	var prev = u.pos
 	var p = u.pos+fwd(u.angle)*u.speed*dt
 	for e in units:
@@ -154,7 +173,7 @@ func drive(u,gas,dt):
 
 func shoot(u):
 	if u.cool>0: return
-	u.cool=COOLDOWN[u.kind]
+	u.cool=COOLDOWN[u.kind]*(.51 if u.kind==1 and u.active>0 else 1.)
 	u.shots+=1
 	var dir = fwd(u.aim)
 	var pos = u.pos+dir*1.65
@@ -202,6 +221,8 @@ func fly(b,dt):
 	if type=="prop":
 		damage_prop(hit,dmg*1.6,b.src,dest)
 		return
+	if hit.guard>0: return
+	if hit.active>0 and hit.kind==2: dmg=roundi(dmg*.32)
 	hit.hp=maxi(hit.hp-dmg,0)
 	hit.flash=.22
 	if owner.id==human:
@@ -209,6 +230,11 @@ func fly(b,dt):
 		if hit.hp==0: stats[2]+=1
 	events.append(["hit",hit.id,dest,b.src,dmg])
 	if hit.hp==0:
+		points[owner.team]+=7
+		hit.respawn=5.0 if hit.id==human else rng.randf_range(6.,8.)
+		hit.speed=0.
+		hit.active=0.
+		if hit.id==human: target=-1
 		score[hit.team]-=1
 		events.append(["burst",hit.id,hit.pos,b.src])
 
@@ -224,16 +250,65 @@ func lock_on(u,look):
 			best=diff
 	return idx
 
+func reinforce(u):
+	u.pos=u.home
+	u.angle=u.heading
+	u.aim=u.heading
+	u.cool=0.
+	u.hp=HEALTH[u.kind]
+	u.think=0.
+	u.back=0.
+	u.enemy=-1
+	u.guard=2.5
+	score[u.team]+=1
+	if u.id==human: events.append(["return",u.id,u.pos])
+
+func territory(dt):
+	var boosted = (int(clock/45.)-1)%3 if clock>=45 else -1
+	if boosted!=bonus:
+		bonus=boosted
+		events.append(["bonus",bonus,zones[bonus].pos])
+	for i in 3:
+		var z=zones[i]
+		var count=[0,0]
+		for u in units:
+			if u.hp>0 and u.pos.distance_squared_to(z.pos)<RADIUS*RADIUS:
+				count[u.team]+=1
+		z.contested=count.min()>0
+		if not z.contested and count.max()>0:
+			var team=0 if count[0]>0 else 1
+			var goal=1. if team==0 else -1.
+			z.value=move_toward(z.value,goal,dt*(.34 if count.max()==1 else .5))
+			if z.owner==1-team and z.value*goal>=0: z.owner=-1
+			if z.owner!=team and z.value==goal:
+				z.owner=team
+				captures+=1
+				events.append(["capture",i,z.pos,team])
+		if clock>=next_tick and z.owner>=0:
+			points[z.owner]+=2 if i==bonus else 1
+	if clock>=next_tick: next_tick+=1
+
 func step(dt,input,auto=false):
 	if winner!=-1: return
 	clock+=dt
 	if dirty: refresh_grid()
 	for u in units:
-		if u.hp<=0: continue
+		u.charge=maxf(0,u.charge-dt)
+		u.active=maxf(0,u.active-dt)
+		u.guard=maxf(0,u.guard-dt)
+		if u.hp<=0:
+			u.respawn-=dt
+			if u.respawn<=0: reinforce(u)
+			continue
 		u.cool=maxf(0,u.cool-dt)
 		u.flash=maxf(0,u.flash-dt)
 		if u.id!=human or auto: ai(u,dt)
 		else:
+			if input.get("skill",false) and u.charge<=0:
+				u.charge=19.
+				u.active=DURATION[u.kind]
+				if u.kind==1: u.cool=0.
+				events.append(["skill",u.id,u.pos])
 			u.angle+=input.turn*dt*TURN[u.kind]
 			drive(u,input.gas,dt)
 			target=lock_on(u,input.look)
@@ -244,15 +319,7 @@ func step(dt,input,auto=false):
 		var b = bolts[i]
 		fly(b,dt)
 		if b.life<=0: bolts.remove_at(i)
-	if score.min()==0 or clock>=ROUND:
-		var points = [score[0]*1000,score[1]*1000]
-		for u in units: points[u.team]+=u.hp
+	territory(dt)
+	if points.max()>=GOAL or clock>=ROUND:
 		winner=2 if points[0]==points[1] else (0 if points[0]>points[1] else 1)
-	elif units[human].hp<=0:
-		for u in units:
-			if u.team==0 and u.hp>0:
-				human=u.id
-				target=-1
-				events.append(["swap",human,u.pos])
-				break
 

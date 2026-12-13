@@ -6,7 +6,7 @@ var cloud = QuadMesh.new()
 var chunk = BoxMesh.new()
 var beams = []
 var rng = RandomNumberGenerator.new()
-const COLORS = ["3df5ff","ff522c"]
+const COLORS = ["ffdb89","ffad63"]
 
 func _ready():
 	ball.radial_segments=10
@@ -104,7 +104,7 @@ func update(dt,sim):
 			var v = Vector3(b.dir.x,0,b.dir.y)
 			m.position=Vector3(b.pos.x,1.65,b.pos.y)+v*1.4
 			m.rotation.y=sim.yaw(b.dir)
-			m.scale=Vector3(.24,.24,3.8)
+			m.scale=Vector3(.105,.105,1.34)
 			var key = COLORS[u.team]+"truefalse"
 			if not mats.has(key): make(ball,COLORS[u.team],true).queue_free()
 			m.material_override=mats[key]
