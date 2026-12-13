@@ -23,6 +23,13 @@ var props = []
 var bolts = []
 var events = []
 var human = 0
+var duel = false
+var rival_stats = [0,0,0,0]
+
+func player_stats(id) -> Array:
+	if id==human: return stats
+	if duel and id==5: return rival_stats
+	return []
 var clock = 0.0
 var winner = -1
 var score = [5,5]
@@ -38,7 +45,9 @@ func fwd(a): return Vector2(sin(a),cos(a))
 func yaw(d): return atan2(d.x,d.y)
 func cell(p): return Vector2i((p/2.0).round()).clamp(Vector2i(-35,-35),Vector2i(35,35))
 
-func setup(layout, population, choice, seed_value):
+func setup(layout, population, choice, seed_value, rival_kind=-1, guest=false):
+	duel=rival_kind>=0
+	human=5 if guest else 0
 	rng.seed = seed_value
 	for i in 3:
 		zones.append({pos=Vector2((i-1)*48,0),owner=-1,value=0.,contested=false,label="ABC"[i]})
@@ -63,8 +72,9 @@ func setup(layout, population, choice, seed_value):
 	refresh_grid()
 	for item in population.units:
 		var m = layout.markers[int(item.marker)]
-		var kind = choice if units.is_empty() else int(item.kind)
-		units.append({id=units.size(),nick=item.name,team=int(item.team),variant=int(item.variant),kind=kind,			pos=v2(m.pos),angle=m.yaw,aim=m.yaw,speed=0.0,hp=HEALTH[kind],cool=0.0,flash=0.0,			think=0.0,enemy=-1,way=v2(m.pos),err=0.0,stuck=0.0,back=0.0,shots=0,dist=0.0,home=v2(m.pos),heading=m.yaw,respawn=0.,guard=0.,active=0.,charge=0.,lane=[1,0,2,0,2][int(item.marker)%5]})
+		var kind = choice if units.size()==human else int(item.kind)
+		if duel and units.size()==5-human: kind=rival_kind
+		units.append({id=units.size(),nick=item.name,team=(1-int(item.team) if guest else int(item.team)),variant=int(item.variant),kind=kind,			pos=v2(m.pos),angle=m.yaw,aim=m.yaw,speed=0.0,hp=HEALTH[kind],cool=0.0,flash=0.0,			think=0.0,enemy=-1,way=v2(m.pos),err=0.0,stuck=0.0,back=0.0,shots=0,dist=0.0,home=v2(m.pos),heading=m.yaw,respawn=0.,guard=0.,active=0.,charge=0.,lane=[1,0,2,0,2][int(item.marker)%5]})
 
 func refresh_grid():
 	grid.fill_solid_region(grid.region,false)
@@ -180,14 +190,16 @@ func shoot(u):
 	var b = {pos=pos,dir=dir,src=u.id,life=1.85}
 	bolts.append(b)
 	events.append(["pulse",u.id,pos])
-	if u.id==human: stats[0]+=1
+	var tally=player_stats(u.id)
+	if not tally.is_empty(): tally[0]+=1
 
 func damage_prop(p,damage,src,pos):
 	p.hp-=damage
 	if p.hp<=0:
 		if p.heavy: dirty=true
 		events.append(["break",p.id,p.pos])
-		if src==human: stats[3]+=1
+		var tally=player_stats(src)
+		if not tally.is_empty(): tally[3]+=1
 	else:
 		events.append(["chip",p.id,pos])
 
@@ -225,13 +237,14 @@ func fly(b,dt):
 	if hit.active>0 and hit.kind==2: dmg=roundi(dmg*.32)
 	hit.hp=maxi(hit.hp-dmg,0)
 	hit.flash=.22
-	if owner.id==human:
-		stats[1]+=1
-		if hit.hp==0: stats[2]+=1
+	var tally=player_stats(owner.id)
+	if not tally.is_empty():
+		tally[1]+=1
+		if hit.hp==0: tally[2]+=1
 	events.append(["hit",hit.id,dest,b.src,dmg])
 	if hit.hp==0:
 		points[owner.team]+=7
-		hit.respawn=5.0 if hit.id==human else rng.randf_range(6.,8.)
+		hit.respawn=5.0 if not player_stats(hit.id).is_empty() else rng.randf_range(6.,8.)
 		hit.speed=0.
 		hit.active=0.
 		if hit.id==human: target=-1
@@ -261,7 +274,7 @@ func reinforce(u):
 	u.enemy=-1
 	u.guard=2.5
 	score[u.team]+=1
-	if u.id==human: events.append(["return",u.id,u.pos])
+	if not player_stats(u.id).is_empty(): events.append(["return",u.id,u.pos])
 
 func territory(dt):
 	var boosted = (int(clock/45.)-1)%3 if clock>=45 else -1
@@ -288,7 +301,7 @@ func territory(dt):
 			points[z.owner]+=2 if i==bonus else 1
 	if clock>=next_tick: next_tick+=1
 
-func step(dt,input,auto=false):
+func step(dt,input,auto=false,remote=null):
 	if winner!=-1: return
 	clock+=dt
 	if dirty: refresh_grid()
@@ -302,19 +315,21 @@ func step(dt,input,auto=false):
 			continue
 		u.cool=maxf(0,u.cool-dt)
 		u.flash=maxf(0,u.flash-dt)
-		if u.id!=human or auto: ai(u,dt)
+		var cmd=input if u.id==human else (remote if duel and u.id==5 else null)
+		if cmd==null or auto: ai(u,dt)
 		else:
-			if input.get("skill",false) and u.charge<=0:
+			if cmd.get("skill",false) and u.charge<=0:
 				u.charge=19.
 				u.active=DURATION[u.kind]
 				if u.kind==1: u.cool=0.
 				events.append(["skill",u.id,u.pos])
-			u.angle+=input.turn*dt*TURN[u.kind]
-			drive(u,input.gas,dt)
-			target=lock_on(u,input.look)
-			var wanted = yaw(units[target].pos-u.pos) if target>=0 else input.look
+			u.angle+=cmd.turn*dt*TURN[u.kind]
+			drive(u,cmd.gas,dt)
+			var idx=lock_on(u,cmd.look)
+			if u.id==human: target=idx
+			var wanted = yaw(units[idx].pos-u.pos) if idx>=0 else cmd.look
 			u.aim=rotate_toward(u.aim,wanted,dt*5.1)
-			if input.fire: shoot(u)
+			if cmd.fire: shoot(u)
 	for i in range(bolts.size()-1,-1,-1):
 		var b = bolts[i]
 		fly(b,dt)

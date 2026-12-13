@@ -21,7 +21,7 @@ Invoke-ValleyGodot 'portable_import' '--headless --import'
 Invoke-ValleyGodot 'logic' '--headless --quit-after 560 -- --autotest'
 if ($Tests) {
     Invoke-ValleyGodot 'preview_touch' '--rendering-method gl_compatibility --resolution 1152x648 --quit-after 150 -- --tour --touch --low'
-    Get-ChildItem renders/game/*.png | Where-Object Name -ne '08_result.png' | Copy-Item -Destination renders/touch/
+    Get-ChildItem renders/game/*.png | Where-Object { $_.Name -match '^\d' -and $_.Name -ne '08_result.png' } | Copy-Item -Destination renders/touch/
     Invoke-ValleyGodot 'preview_win' '--quit-after 560 -- --autotest'
 }
 if (!$WebOnly) {

@@ -1,5 +1,12 @@
 extends Node3D
 const MatchSim = preload("res://scripts/match.gd")
+const Duel = preload("res://scripts/duel.gd")
+var net
+var net_error=""
+var online_test=false
+var queue_name="quick"
+var relay_url=Duel.SERVER
+var probe
 const Sound = preload("res://scripts/sound.gd")
 const FX = preload("res://scripts/effects.gd")
 const Overlay = preload("res://scripts/ui.gd")
@@ -76,9 +83,20 @@ func _ready():
 		get_window().content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND
 	test=args.has("--autotest")
 	tour=args.has("--tour")
-	if test or tour:
+	online_test=args.has("--net-test")
+	if online_test:
+		queue_name="test-local"
+		probe=preload("res://scripts/duel_probe.gd").new()
+		for arg in args:
+			if arg.begins_with("--queue="): queue_name="test-"+arg.trim_prefix("--queue=").left(12)
+			if arg.begins_with("--relay="): relay_url=arg.trim_prefix("--relay=")
+	if test or tour or online_test:
 		out=ProjectSettings.globalize_path("res://renders/game/") if OS.has_feature("editor") else OS.get_executable_path().get_base_dir()+"/checks/"
 		DirAccess.make_dir_recursive_absolute(out)
+		if online_test:
+			probe.configure(args)
+			out+="duel"+str(probe.selected)+"-"
+			Engine.max_fps=60
 		log_file=FileAccess.open(out+"autotest.log",FileAccess.WRITE)
 	add_child(ui)
 	ui.w=self
@@ -95,7 +113,7 @@ func _ready():
 	low=portable or "UHD" in RenderingServer.get_video_adapter_name() or args.has("--low")
 	if args.has("--high"): low=false
 	var cfg = ConfigFile.new()
-	if cfg.load(CFG)==OK and not (test or tour):
+	if cfg.load(CFG)==OK and not (test or tour or online_test):
 		russian=cfg.get_value("game","russian",false)
 		choice=cfg.get_value("game","choice",1)
 		sound.songs=cfg.get_value("game","songs",true)
@@ -114,7 +132,7 @@ func _ready():
 	menu()
 
 func save():
-	if test or tour: return
+	if test or tour or online_test: return
 	var cfg = ConfigFile.new()
 	var data = {russian=russian,choice=choice,songs=sound.songs,muted=sound.muted,low=low,sensitivity=sensitivity,won=won,launched=launched}
 	for key in data: cfg.set_value("game",key,data[key])
@@ -213,6 +231,7 @@ func vehicle(u):
 	var turret = obj.find_child("Turret*",true,false)
 	var tip = obj.find_child("MARK_Muzzle*",true,false)
 	var wheels = obj.find_children("Wheel*","Node3D",true,false)
+	var paint=u.id%5+5*u.team
 	var paints = ["419da3","448ca3","4b9b8a","427d95","328583","bb4734","bf5531","a53834","bf4135","9e3e32"]
 	for m in obj.find_children("*","MeshInstance3D",true,false):
 		if not m.mesh: continue
@@ -224,8 +243,8 @@ func vehicle(u):
 			if not mat: continue
 			if mat.resource_name=="TeamPaint" or mat.resource_name=="FieldPaint":
 				var cp = mat.duplicate()
-				if mat.resource_name=="TeamPaint": cp.albedo_color=Color(paints[u.id])
-				else: cp.albedo_color=Color(["e0ebdf","f9f9ee","dacfb3","eee4cd","cad6cf","f3cab1","ffd6ae","dbbda7","e9c5b7","cfb4a1"][u.id])
+				if mat.resource_name=="TeamPaint": cp.albedo_color=Color(paints[paint])
+				else: cp.albedo_color=Color(["e0ebdf","f9f9ee","dacfb3","eee4cd","cad6cf","f3cab1","ffd6ae","dbbda7","e9c5b7","cfb4a1"][paint])
 				m.set_surface_override_material(i,cp)
 	var shade = MeshInstance3D.new()
 	var sm = PlaneMesh.new()
@@ -237,19 +256,65 @@ func vehicle(u):
 	shade.position.y=.045
 	shade.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	obj.add_child(shade)
-	return {body=obj,head=turret,tip=tip,wheels=wheels,recoil=0.,home=turret.position if turret else Vector3.ZERO}
+	return {kind=u.kind,team=u.team,body=obj,head=turret,tip=tip,wheels=wheels,recoil=0.,home=turret.position if turret else Vector3.ZERO}
 
 func update_title():
 	get_window().title="Танчики — Янтарная долина" if russian else "Tanchiki — Amber Valley"
 
+func cancel_net():
+	if net: net.close()
+	net=null
+	net_error=""
+
+func quick():
+	if state!="menu": menu()
+	cancel_net()
+	clear_touches()
+	net=Duel.new()
+	net.queue=queue_name
+	net.server=relay_url
+	state="queue"
+	net.search(choice)
+
+func network_step(dt):
+	net.poll()
+	if state=="queue" and net.phase=="playing":
+		start()
+	if net.phase=="failed" and state!="end":
+		net_error=net.error
+		state="disconnected"
+		clear_touches()
+		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+		return
+	if state not in ["play","pause"]: return
+	var cmd=controls() if state=="play" else Duel.idle(look)
+	if online_test and state=="play":
+		cmd={gas=1. if sim.clock<3 else 0.,turn=0.,look=look,fire=true,skill=true}
+	if net.host:
+		net.countdown=maxf(0.,net.countdown-dt)
+		if net.countdown<=0:
+			accumulator+=dt*(probe.speed if online_test else 1.)
+			while accumulator>=1./60. and sim.winner==-1:
+				sim.step(1./60.,cmd,false,net.take_controls())
+				accumulator-=1./60.
+		net.publish(sim)
+	else:
+		net.send_controls(cmd)
+		net.playback(sim,dt,look)
+
+func replay():
+	if net: quick()
+	else: start()
+
 func menu():
+	cancel_net()
 	update_title()
 	state="menu"
 	sound.lobby()
 	for ring in rings: ring.visible=false
 	clear_touches()
 	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
-	if sim.clock>0: reset_world()
+	if sim.clock>0 or sim.duel: reset_world()
 	for i in cars.size(): cars[i].body.visible=i==0
 	choose(choice)
 
@@ -272,13 +337,20 @@ func reset_world():
 			data[0].transform=data[1]
 			data[0].visible=true
 	sim=MatchSim.new()
-	sim.setup(layout,population,choice,129 if test or tour else randi())
+	sim.setup(layout,population,choice,129 if test or tour else randi(),net.opponent if net else -1,net!=null and not net.host)
+	if sim.duel:
+		sim.units[sim.human].nick="ВЫ"
+		sim.units[5-sim.human].nick="СОПЕРНИК"
 	for i in props.size():
 		props[i].visible=true
 		props[i].position=xyz(sim.props[i].pos)
 		props[i].rotation=Vector3(0,layout.instances[i].yaw,0)
 		props[i].scale=Vector3.ONE*layout.instances[i].scale
 	for i in cars.size():
+		var unit=sim.units[i]
+		if cars[i].kind!=unit.kind or cars[i].team!=unit.team:
+			cars[i].body.queue_free()
+			cars[i]=vehicle(unit)
 		var c = cars[i]
 		c.body.visible=true
 		c.body.rotation=Vector3.ZERO
@@ -294,7 +366,7 @@ func reset_world():
 	zoom=false
 	pitch=0.
 	accumulator=0.
-	look=PI
+	look=sim.units[sim.human].heading
 	cam.h_offset=0.
 	cam.v_offset=0.
 	message_t=0.
@@ -312,7 +384,7 @@ func start():
 	save()
 
 func set_capture():
-	if not (test or tour or touch): Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	if not (test or tour or touch or online_test): Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
 func clear_touches():
 	fingers.clear()
@@ -359,11 +431,11 @@ func _notification(what):
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and state=="play" and not (tour or test): pause_game()
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST:
 		if state in ["play","pause"]: pause_game()
-		elif state=="end": menu()
+		elif state in ["end","queue","disconnected"]: menu()
 		else: get_tree().quit()
 
 func _input(e):
-	if state=="load" or test or tour: return
+	if state=="load" or test or tour or online_test: return
 	if e is InputEventScreenTouch or e is InputEventScreenDrag:
 		mobile_input(e)
 		return
@@ -379,11 +451,14 @@ func _input(e):
 	var key=e.physical_keycode
 	match key:
 		KEY_ESCAPE:
-			if state=="end": menu()
+			if state in ["end","queue","disconnected"]: menu()
 			else: pause_game()
 		KEY_ENTER,KEY_KP_ENTER:
 			if state=="pause": pause_game()
-			elif state!="play": start()
+			elif state=="menu": start()
+			elif state in ["end","disconnected"]: replay()
+		KEY_Q:
+			if state=="menu": quick()
 		KEY_F11:
 			var win=get_window()
 			win.mode=Window.MODE_WINDOWED if win.mode==Window.MODE_FULLSCREEN else Window.MODE_FULLSCREEN
@@ -393,7 +468,7 @@ func _input(e):
 			if state=="menu": choose(choice+(-1 if key in [KEY_LEFT,KEY_A] else 1))
 		KEY_M: action("music")
 		KEY_R:
-			if state=="end": start()
+			if state=="end": replay()
 		KEY_C:
 			if state=="play":
 				look=sim.units[sim.human].angle
@@ -401,6 +476,7 @@ func _input(e):
 
 func action(key):
 	if key=="": return
+	if state=="queue" and key!="menu": return
 	sound.play("select",-14)
 	match key:
 		"lang":
@@ -408,7 +484,8 @@ func action(key):
 			update_title()
 			message_t=0.
 			feed.clear()
-		"play": start()
+		"play": replay()
+		"quick": quick()
 		"resume": pause_game()
 		"menu": menu()
 		"exit": get_tree().quit()
@@ -497,6 +574,7 @@ func handle():
 				sound.play("break",gain-1,.72 if prop.house else 1.17,pan)
 				collapses[e[1]]=0.
 			"return":
+				if e[1]!=sim.human: continue
 				look=sim.units[e[1]].aim
 				pitch=0.
 				notify(loc("Снова в бою   •   Защита на 2,5 с"),2.4)
@@ -504,10 +582,11 @@ func handle():
 				notify(loc("Точка ")+sim.zones[e[1]].label+(loc(" наша") if e[3]==0 else loc(" у соперника")),2.)
 			"bonus": notify(loc("Двойные очки за точку ")+sim.zones[e[1]].label,3.)
 			"skill":
+				if e[1]!=sim.human: continue
 				sound.play("break",-12,1.55)
 				notify(loc(MatchSim.SKILLS[choice])+loc("   •   Активно"),1.4)
 	sim.events.clear()
-	if sim.winner!=-1 and state=="play":
+	if sim.winner!=-1 and state in ["play","pause"]:
 		state="end"
 		clear_touches()
 		launched+=1
@@ -568,7 +647,7 @@ func sync_cars(dt):
 
 func camera(dt,snap=false):
 	if free_cam: return
-	if state=="menu":
+	if state in ["menu","queue"]:
 		var a=sin(clock*.18)*.14
 		cam.position=Vector3(1.35+a*4,3.5,22.4-a*3)
 		cam.fov=43
@@ -600,7 +679,9 @@ func _process(dt):
 	clock+=dt
 	sound.update(state=="play",minf(1,abs(sim.units[sim.human].speed)/12))
 	if test or tour: testing()
-	if state=="pause": return
+	if online_test: probe.tick(self)
+	if net: network_step(dt)
+	if state=="pause" and not net: return
 	if anim: anim.rotate_z(dt*.19)
 	smoke_tick-=dt
 	if smoke_tick<=0:
@@ -610,11 +691,11 @@ func _process(dt):
 			if sim.props[int(src.index)].hp>0 and obj.visible and cam.position.distance_to(obj.position)<63:
 				var chimney=obj.to_global(Vector3(3.04,11.86 if sim.props[int(src.index)].key=="manor" else 8.4,1))
 				fx.smoke(chimney,.65,true)
-	if state=="play":
-		var input = controls()
+	if state in ["play","pause"]:
+		var input = controls() if not net else {}
 		if test or tour: input={gas=1.,turn=0.,look=look,fire=true}
-		accumulator+=dt if not (test or tour) else (1./12. if frame<100 else (.94 if test else .1))
-		while accumulator>=1./60. and sim.winner==-1:
+		if not net: accumulator+=dt if not (test or tour) else (1./12. if frame<100 else (.94 if test else .1))
+		while not net and accumulator>=1./60. and sim.winner==-1:
 			sim.step(1./60.,input,test and frame>70)
 			accumulator-=1./60.
 		if test and frame>70:
@@ -629,7 +710,7 @@ func _process(dt):
 		shake=move_toward(shake,0,dt*1.12)
 		red=maxf(0,red-dt)
 		hit_timer=maxf(0,hit_timer-dt)
-	if state in ["menu","play"]: camera(dt)
+	if state in ["menu","queue","play","pause"]: camera(dt)
 	fx.update(dt,sim)
 
 func record(line):

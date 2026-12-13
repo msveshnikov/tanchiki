@@ -65,6 +65,7 @@ func _draw():
 		txt(loc("ЯНТАРНАЯ ДОЛИНА    /    ЗАГРУЗКА"),720,449,17,GOLD,1,true)
 		return
 	if w.state=="menu": title()
+	elif w.state in ["queue","disconnected"]: matchmaking()
 	elif w.state=="pause": paused()
 	elif w.state=="end": results()
 	elif not w.free_cam: hud()
@@ -77,7 +78,8 @@ func title():
 	box(65,68,34,4,GOLD)
 	txt(loc("Я Н Т А Р Н А Я   Д О Л И Н А"),113,77,18,GOLD,0,true)
 	txt(loc("ТАНЧИКИ"),58,175,97 if w.russian else 91,CREAM,0,true)
-	txt(loc("Захват точек    /    5 на 5    /    Офлайн"),67,218,21,DIM)
+	txt(loc("Захват точек    /    5 на 5"),67,218,21,DIM)
+	txt(loc("Онлайн   •   У каждого игрока 4 бота в команде"),67,254,17,CYAN)
 	txt(loc("ВЫБЕРИТЕ МАШИНУ"),67,309,17,GOLD,0,true)
 	for i in 3:
 		var x=66+i*155
@@ -97,18 +99,40 @@ func title():
 		box(212,y-11,245*float(values[i])/[290.,15.,43.][i],6,CYAN)
 		txt(int(values[i]),516,y,19,CREAM,2,true)
 	txt([loc("Рывок   •   Ускорение на 4,5 с"),loc("Темп   •   Быстрая перезарядка на 5 с"),loc("Щит   •   На 68% меньше урона на 4 с")][k],67,585,17,GOLD,0,true)
-	button("play",loc("В БОЙ") if w.touch else loc("В БОЙ       /       ENTER"),66,603,303,64,true)
-	if OS.has_feature("web"): button("music",loc("МУЗЫКА ")+("+" if w.sound.songs else "−"),378,603,144,64)
-	else: button("exit",loc("ВЫХОД"),378,603,144,64)
+	button("play",loc("С БОТАМИ")+("" if w.touch else "  /  Enter"),66,603,184,64)
+	button("quick",loc("БЫСТРЫЙ БОЙ")+("" if w.touch else "  /  Q"),259,603,263,64,true)
+	if OS.has_feature("web"): button("music",loc("МУЗЫКА ")+("+" if w.sound.songs else "−"),378,687,144,46)
+	else: button("exit",loc("ВЫХОД"),378,687,144,46)
 	txt(loc("Победы   %d     /     Матчи   %d") % [w.won,w.launched],67,717,17,DIM)
 	txt(loc("Ход слева   •   Обзор свайпом   •   Огонь справа") if w.touch else loc("F11   Полный экран      •      M   Музыка"),67,758,16,DIM)
+
+func matchmaking():
+	box(-position.x,-position.y,1440+2*position.x,810+2*position.y,Color("0611179a"))
+	box(395,213,650,384,PLATE)
+	box(395,213,650,4,CYAN if w.state=="queue" else RED)
+	txt("ONLINE    /    5 vs 5",720,271,18,GOLD,1,true)
+	if w.state=="queue":
+		var title="ПОИСК СОПЕРНИКА" if w.net.mine else "СОЕДИНЕНИЕ"
+		if w.net.phase!="queue": title="СОЗДАЁМ МАТЧ"
+		txt(loc(title),720,338,38,CREAM,1,true)
+		var elapsed=int((Time.get_ticks_msec()-w.net.wait_started)/1000.)
+		var t=w.clock*3
+		draw_arc(Vector2(650,398),16,t,t+4.8,28,CYAN,4,true)
+		txt("%02d:%02d"%[int(elapsed/60.),elapsed%60],739,407,27,CYAN,1,true)
+		txt(loc("Вы и 4 бота против игрока и 4 ботов"),720,464,20,DIM,1)
+		button("menu",loc("ОТМЕНА"),576,499,288,62)
+	else:
+		txt(loc("СОПЕРНИК ВЫШЕЛ" if w.net_error=="left" else "НЕТ СОЕДИНЕНИЯ"),720,354,39,CREAM,1,true)
+		txt(loc("Матч не засчитан"),720,418,21,DIM,1)
+		button("quick",loc("НОВЫЙ ПОИСК"),444,498,272,62,true)
+		button("menu",loc("В МЕНЮ"),728,498,266,62)
 
 func paused():
 	button("lang","ENGLISH" if w.russian else "РУССКИЙ",1224,38,172,54)
 	box(-position.x,-position.y,1440+2*position.x,810+2*position.y,Color("051118a1"))
 	box(365,82,710,646,PLATE)
 	box(365,82,710,4,GOLD)
-	txt(loc("ПАУЗА"),412,161,49,CREAM,0,true)
+	txt(loc("Матч продолжается" if w.net else "ПАУЗА"),412,161,39 if w.net else 49,CREAM,0,true)
 	txt(loc("УПРАВЛЕНИЕ"),413,215,16,GOLD,0,true)
 	for i in 6:
 		if w.touch:
@@ -124,7 +148,7 @@ func paused():
 	txt(loc("Удерживайте круги без соперников. Цель — 420 очков."),413,522,20)
 	txt(loc("Точка даёт 1 очко/с, золотая ×2. За машину +7. Возврат через 5 с."),413,555,19,DIM)
 	button("resume",loc("ПРОДОЛЖИТЬ") if w.touch else loc("ПРОДОЛЖИТЬ    /    ESC"),413,611,350,62,true)
-	button("menu",loc("ЗАВЕРШИТЬ БОЙ"),774,611,253,62)
+	button("menu",loc("ВЫЙТИ ИЗ БОЯ" if w.net else "ЗАВЕРШИТЬ БОЙ"),774,611,253,62)
 
 func results():
 	box(-position.x,-position.y,1440+2*position.x,810+2*position.y,Color("08141ccc"))
@@ -138,7 +162,7 @@ func results():
 		box(x+4,380,202,134,PLATE)
 		txt(s.stats[i],x+105,448,45,CREAM,1,true)
 		txt([loc("Выстрелы"),loc("Попадания"),loc("Выбито машин"),loc("Разрушения")][i],x+105,486,19,DIM,1)
-	button("play",loc("ЕЩЁ БОЙ") if w.touch else loc("ЕЩЁ БОЙ   /   R"),403,601,312,64,true)
+	button("play",loc("НОВЫЙ ПОИСК") if w.net else (loc("ЕЩЁ БОЙ") if w.touch else loc("ЕЩЁ БОЙ   /   R")),403,601,312,64,true)
 	button("menu",loc("ВЫБОР МАШИНЫ"),725,601,312,64)
 
 func hud():
@@ -169,7 +193,8 @@ func hud():
 		if pt.x<20-position.x or pt.x>1420+position.x or pt.y<80 or pt.y>702: continue
 		var col=CYAN if e.team==0 else RED
 		box(pt.x-47,pt.y-27,94,32,Color("07121bce"))
-		txt(loc(e.nick),pt.x,pt.y-7,16,Color.WHITE,1,true)
+		var rival=s.duel and e.id==5-s.human
+		txt(loc("СОПЕРНИК" if rival else e.nick),pt.x,pt.y-7,15 if rival else 16,GOLD if rival else Color.WHITE,1,true)
 		box(pt.x-47,pt.y,94*float(e.hp)/Sim.HEALTH[e.kind],5,col)
 	var time=ceili(Sim.ROUND-s.clock)
 	box(480,18,480,62,PLATE)
@@ -189,6 +214,10 @@ func hud():
 		txt(z.label+("×2" if i==s.bonus else ""),x,106,18,GOLD if i==s.bonus else col,1,true)
 		box(x-27,113,54*abs(z.value),4,CYAN if z.value>0 else RED)
 		if z.contested: draw_rect(Rect2(x-27,83,54,34),GOLD,false,2)
+	if w.net and w.net.countdown>0:
+		txt(loc("Начало через %d")%ceili(w.net.countdown),720,217,34,GOLD,1,true,true)
+	elif w.net and Time.get_ticks_msec()-w.net.last_packet>1400:
+		txt(loc("Связь прерывается…"),720,185,20,GOLD,1,true,true)
 	if u.hp<=0:
 		box(488,298,464,88,PLATE)
 		txt(loc("ПОДКРЕПЛЕНИЕ ЧЕРЕЗ %d С")%ceili(u.respawn),720,352,26,GOLD,1,true)
@@ -273,5 +302,7 @@ func hud():
 			var dir=s.fwd(w.look)
 			var side=dir.orthogonal()
 			draw_colored_polygon(PackedVector2Array([pos+dir*11,pos-dir*6+side*7,pos-dir*6-side*7]),Color.WHITE)
-		else: draw_circle(pos,5,CYAN if e.team==0 else RED)
+		else:
+			if s.duel and e.id==5-s.human: draw_arc(pos,8,0,TAU,20,GOLD,2,true)
+			draw_circle(pos,5,CYAN if e.team==0 else RED)
 
