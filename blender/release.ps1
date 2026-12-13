@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
 $gd = Join-Path ([Environment]::GetFolderPath("Desktop")) "Godot_v4.8-stable_win64.exe"
 $jdk = 'C:\Program Files\Microsoft\jdk-17.0.7.7-hotspot\bin'
-$tools = Join-Path $HOME 'AppData\Local\Android\Sdk\build-tools\36.0.0'
+$tools = (Get-ChildItem (Join-Path $HOME 'AppData\Local\Android\Sdk\build-tools') -Directory | Sort-Object { [version]$_.Name } | Select-Object -Last 1).FullName
 $sign = Join-Path $HOME '.android\tanchiki.p12'
 $secret = Join-Path $HOME '.android\tanchiki.credential.xml'
 New-Item -ItemType Directory -Force -Path build/web,build/android,build/windows,renders/game,renders/touch | Out-Null

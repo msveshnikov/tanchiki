@@ -9,3 +9,4 @@ music/*
 !music/README.md
 renders/android*.png
 
+/android/

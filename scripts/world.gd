@@ -126,6 +126,7 @@ func _ready():
 		sensitivity=cfg.get_value("game","sensitivity",1.0)
 		won=cfg.get_value("game","won",0)
 		launched=cfg.get_value("game","launched",0)
+	if args.has("--ru"): russian=true
 	layout=JSON.parse_string(FileAccess.get_file_as_string("res://assets/levels/valley_layout.json"))
 	population=JSON.parse_string(FileAccess.get_file_as_string("res://assets/levels/valley_population.json"))
 	lighting()
