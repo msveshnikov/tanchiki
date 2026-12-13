@@ -2,7 +2,91 @@
 #status::before{content:'TANCHIKI';font:900 clamp(34px,8vw,95px) Arial,sans-serif;color:#fff3dc;letter-spacing:.025em}
 #status::after{content:'AMBER VALLEY    •    LOADING';font:700 clamp(12px,1.9vw,19px) Arial,sans-serif;letter-spacing:.16em;color:#ffbe51;margin:14px auto}
 #status-progress{accent-color:#55e4eb;bottom:20%;width:min(65%,560px)}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+:fullscreen{background:#0d191f}
+#rotate-phone,#expand-game{display:none}
 @media (orientation:portrait) and (pointer:coarse){
-body::after{position:fixed;inset:auto 0 10%;text-align:center;content:'Rotate your phone to landscape';color:#ffbe51;font:600 16px system-ui;pointer-events:none}
+  #rotate-phone{display:flex;position:fixed;inset:0;z-index:10;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#0d191f;color:#fff3dc;font:700 21px system-ui;text-align:center}
+  #rotate-phone::before{content:'';width:34px;height:62px;border:3px solid #ffbe51;border-radius:8px;margin-bottom:12px;transform:rotate(90deg)}
+  #rotate-phone small{font:500 15px system-ui;color:#55e4eb}
+  @media (prefers-reduced-motion:no-preference){
+    #rotate-phone::before{animation:tilt 2.4s ease-in-out infinite}
+    @keyframes tilt{0%,20%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
+  }
+}
+@media (orientation:landscape) and (pointer:coarse){
+  #expand-game:not([hidden]){display:block;position:fixed;z-index:10;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#101b20ee;color:#fff3dc;border:1px solid #ffbe51;border-radius:6px;padding:8px 14px;font:600 13px system-ui;touch-action:manipulation}
 }
 </style>
+<script>
+(() => {
+  if (!matchMedia('(pointer: coarse)').matches) return;
+  const root = document.documentElement;
+  const request = root.requestFullscreen || root.webkitRequestFullscreen;
+  const landscape = matchMedia('(orientation: landscape)');
+  const orientation = screen.orientation;
+  const fullscreen = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const available = !!request && document.fullscreenEnabled !== false;
+  let pending = false;
+  let exited = false;
+  let button;
+
+  function update() {
+    if (button) button.hidden = !available || !!fullscreen() || pending;
+  }
+
+  async function enter() {
+    if (!available || pending || fullscreen() || document.hidden) return;
+    pending = true;
+    update();
+    try {
+      // Preserve activation: request in the orientation or touch event itself.
+      await request.call(root, {navigationUI:'hide'});
+      if (fullscreen() && orientation?.lock) await orientation.lock('landscape');
+    } catch {
+      // A refused automatic request can be retried on a real tap.
+      // Rotation lock is optional even when fullscreen succeeded.
+    } finally {
+      pending = false;
+      update();
+    }
+  }
+
+  function rotated() {
+    if (!exited && (orientation?.type?.startsWith('landscape') || landscape.matches)) enter();
+  }
+
+  function changed() {
+    // Respect Back: after an explicit exit only the button can re-enter.
+    exited = !fullscreen();
+    update();
+  }
+
+  orientation?.addEventListener?.('change', rotated);
+  landscape.addEventListener('change', e => { if (e.matches && !exited) enter(); });
+  document.addEventListener('fullscreenchange', changed);
+  document.addEventListener('webkitfullscreenchange', changed);
+  document.addEventListener('touchend', e => {
+    if (!exited && e.target !== button && !e.touches.length) enter();
+  }, {capture:true, passive:true});
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('DOMContentLoaded', () => {
+    const hint = document.createElement('div');
+    hint.id = 'rotate-phone';
+    hint.textContent = 'Rotate your phone to play';
+    if (available) {
+      const tap = document.createElement('small');
+      tap.textContent = 'Or tap for fullscreen';
+      hint.appendChild(tap);
+      hint.addEventListener('click', enter);
+    }
+    document.body.appendChild(hint);
+    button = document.createElement('button');
+    button.id = 'expand-game';
+    button.textContent = '⛶  Fullscreen';
+    button.addEventListener('click', enter);
+    document.body.appendChild(button);
+    update();
+  });
+})();
+</script>

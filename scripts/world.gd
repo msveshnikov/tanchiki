@@ -29,7 +29,6 @@ var shake = 0.0
 var kick=0.
 var damage=0
 var rings=[]
-const SKILL=Vector2(1114,548)
 var red = 0.0
 var hit_timer = 0.0
 var message = ""
@@ -57,15 +56,24 @@ var free_cam = false
 var touch = false
 var fingers = {}
 var stick = Vector2.ZERO
-const STICK = Vector2(158,641)
-const FIRE = Vector2(1270,653)
-const SCOPE = Vector2(1114,694)
-const PAUSE = Vector2(70,62)
+# Logical positions relative to the centered 1440 × 810 HUD.
+var stick_center: Vector2:
+	get: return Vector2(158,641)+Vector2(-ui.edge.x,ui.edge.y)
+var fire_center: Vector2:
+	get: return Vector2(1270,653)+ui.edge
+var scope_center: Vector2:
+	get: return Vector2(1114,694)+ui.edge
+var skill_center: Vector2:
+	get: return Vector2(1114,548)+ui.edge
+var pause_center: Vector2:
+	get: return Vector2(70,62)-ui.edge
 var portable = OS.has_feature("web") or OS.has_feature("android")
 
 func _ready():
 	var args = OS.get_cmdline_user_args()
 	touch=OS.has_feature("android") or DisplayServer.is_touchscreen_available() or args.has("--touch")
+	if (OS.has_feature("web") and touch) or args.has("--phone"):
+		get_window().content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND
 	test=args.has("--autotest")
 	tour=args.has("--tour")
 	if test or tour:
@@ -318,22 +326,22 @@ func mobile_input(e):
 			fingers.erase(e.index)
 			return
 		if state!="play":
-			action(ui.pick(e.position))
+			action(ui.pick(e.position-ui.position))
 			return
-		var pt=e.position
-		if pt.distance_to(PAUSE)<53:
+		var pt=e.position-ui.position
+		if pt.distance_to(pause_center)<53:
 			pause_game()
 			return
-		if pt.distance_to(FIRE)<95: fingers[e.index]="fire"
-		elif pt.distance_to(SKILL)<65: fingers[e.index]="skill"
-		elif pt.distance_to(SCOPE)<68: fingers[e.index]="zoom"
-		elif pt.x<410 and pt.y>385 and not fingers.values().has("drive"):
+		if pt.distance_to(fire_center)<95: fingers[e.index]="fire"
+		elif pt.distance_to(skill_center)<65: fingers[e.index]="skill"
+		elif pt.distance_to(scope_center)<68: fingers[e.index]="zoom"
+		elif pt.x<410-ui.edge.x and pt.y>385+ui.edge.y and not fingers.values().has("drive"):
 			fingers[e.index]="drive"
-			stick=((pt-STICK)/96.).limit_length()
+			stick=((pt-stick_center)/96.).limit_length()
 		else: fingers[e.index]="aim"
 	elif state=="play":
 		var role=fingers.get(e.index,"")
-		if role=="drive": stick=((e.position-STICK)/96.).limit_length()
+		if role=="drive": stick=((e.position-ui.position-stick_center)/96.).limit_length()
 		if role in ["aim","fire","zoom"]:
 			look-=e.relative.x*.0053*sensitivity*(.55 if zoom else 1.)
 			pitch=clampf(pitch+e.relative.y*.012,-2.1,3.8)
@@ -366,7 +374,7 @@ func _input(e):
 		look-=e.relative.x*.003*sensitivity*(.55 if zoom else 1.)
 		pitch=clampf(pitch+e.relative.y*.008,-2.1,3.8)
 	if e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT and state!="play":
-		action(ui.pick(e.position))
+		action(ui.pick(e.position-ui.position))
 	if not (e is InputEventKey and e.pressed and not e.echo): return
 	var key=e.physical_keycode
 	match key:

@@ -18,8 +18,14 @@ const Language=preload("res://scripts/language.gd")
 func loc(key):
 	return key if w and w.russian else Language.EN.get(key,key)
 
+# Keep menus centered and move the thumb controls towards the screen edges.
+# Leave a margin for rounded corners and camera cutouts.
+var edge: Vector2:
+	get: return (position-Vector2(68,18)).max(Vector2.ZERO)
+
 func _ready():
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	size=Vector2(1440,810)
+	set_anchors_and_offsets_preset(Control.PRESET_CENTER,Control.PRESET_MODE_KEEP_SIZE)
 	bold.font_names=["Bahnschrift","Arial"]
 	bold.font_weight=750
 	normal.font_names=["Segoe UI","Arial"]
@@ -54,7 +60,7 @@ func button(key,label,x,y,a,h,primary=false):
 func _draw():
 	buttons.clear()
 	if not w or w.state=="load":
-		box(0,0,1440,810,INK)
+		box(-position.x,-position.y,1440+2*position.x,810+2*position.y,INK)
 		txt(loc("Т А Н Ч И К И"),720,401,43,CREAM,1,true)
 		txt(loc("ЯНТАРНАЯ ДОЛИНА    /    ЗАГРУЗКА"),720,449,17,GOLD,1,true)
 		return
@@ -66,7 +72,7 @@ func _draw():
 
 func title():
 	button("lang","ENGLISH" if w.russian else "РУССКИЙ",1224,38,172,54)
-	draw_texture_rect(grad,Rect2(0,0,855,810),false)
+	draw_texture_rect(grad,Rect2(-position.x,-position.y,855+position.x,810+2*position.y),false)
 	txt("Music   /   Suno" if not w.russian else "Музыка   /   Suno",1396,765,16,CREAM,2,true,true)
 	box(65,68,34,4,GOLD)
 	txt(loc("Я Н Т А Р Н А Я   Д О Л И Н А"),113,77,18,GOLD,0,true)
@@ -99,7 +105,7 @@ func title():
 
 func paused():
 	button("lang","ENGLISH" if w.russian else "РУССКИЙ",1224,38,172,54)
-	box(0,0,1440,810,Color("051118a1"))
+	box(-position.x,-position.y,1440+2*position.x,810+2*position.y,Color("051118a1"))
 	box(365,82,710,646,PLATE)
 	box(365,82,710,4,GOLD)
 	txt(loc("ПАУЗА"),412,161,49,CREAM,0,true)
@@ -121,7 +127,7 @@ func paused():
 	button("menu",loc("ЗАВЕРШИТЬ БОЙ"),774,611,253,62)
 
 func results():
-	box(0,0,1440,810,Color("08141ccc"))
+	box(-position.x,-position.y,1440+2*position.x,810+2*position.y,Color("08141ccc"))
 	var s=w.sim
 	var col=[CYAN,RED,GOLD][s.winner]
 	txt(loc("Я Н Т А Р Н А Я   Д О Л И Н А"),720,145,18,GOLD,1,true)
@@ -140,7 +146,7 @@ func hud():
 	var u=s.units[s.human]
 	if w.red>0:
 		var c=Color(1,.13,.06,w.red)
-		draw_rect(Rect2(0,0,1440,810),c,false,27)
+		draw_rect(Rect2(-position,size+2*position),c,false,27)
 	var inside=-1
 	for i in 3:
 		var z=s.zones[i]
@@ -148,8 +154,8 @@ func hud():
 		var d=u.pos.distance_to(z.pos)
 		if d<Sim.RADIUS and u.hp>0: inside=i
 		if d<13 or w.cam.is_position_behind(point): continue
-		var loc=w.cam.unproject_position(point)
-		if loc.y<139 or loc.y>540 or loc.x<35 or loc.x>1405: continue
+		var loc=w.cam.unproject_position(point)-position
+		if loc.y<139 or loc.y>540 or loc.x<35-position.x or loc.x>1405+position.x: continue
 		var col=[CYAN,RED,CREAM][z.owner]
 		draw_circle(loc,17,PLATE)
 		draw_arc(loc,17,0,TAU,32,GOLD if i==s.bonus else col,2,true)
@@ -159,8 +165,8 @@ func hud():
 		var point=w.xyz(e.pos,3.8)
 		if w.cam.is_position_behind(point): continue
 		if s.barrier(u.pos,e.pos)!=-1: continue
-		var pt=w.cam.unproject_position(point)
-		if pt.x<20 or pt.x>1420 or pt.y<80 or pt.y>702: continue
+		var pt=w.cam.unproject_position(point)-position
+		if pt.x<20-position.x or pt.x>1420+position.x or pt.y<80 or pt.y>702: continue
 		var col=CYAN if e.team==0 else RED
 		box(pt.x-47,pt.y-27,94,32,Color("07121bce"))
 		txt(loc(e.nick),pt.x,pt.y-7,16,Color.WHITE,1,true)
@@ -194,7 +200,7 @@ func hud():
 	elif max(abs(u.pos.x),abs(u.pos.y))>66: txt(loc("Граница долины"),720,154,20,GOLD,1,true,true)
 	for i in w.feed.size():
 		var line=w.feed[i]
-		if line[1]>0: txt(line[0],1405,(275 if w.touch else 57)+32*i,19,CYAN if line[2]==0 else RED,2,true,true)
+		if line[1]>0: txt(line[0],1405+edge.x,(275-edge.y if w.touch else 57)+32*i,19,CYAN if line[2]==0 else RED,2,true,true)
 	var skill=loc(Sim.SKILLS[u.kind]).to_upper()
 	var eta=u.active if u.active>0 else u.charge
 	var accent=CYAN if u.active>0 else (DIM if u.charge>0 else GOLD)
@@ -205,10 +211,10 @@ func hud():
 	var distance=32.
 	if s.target>=0: distance=u.pos.distance_to(s.units[s.target].pos)
 	var aim=w.xyz(u.pos+s.fwd(u.aim)*distance,1.65)
-	var p=w.cam.unproject_position(aim) if not w.cam.is_position_behind(aim) else Vector2(720,350)
+	var p=w.cam.unproject_position(aim)-position if not w.cam.is_position_behind(aim) else Vector2(720,350)
 	if abs(angle_difference(u.aim,w.look))>.38: p=Vector2(720,350)
 	var color=RED if s.target>=0 else Color.WHITE
-	if u.hp<=0: p=Vector2(-150,-150)
+	if u.hp<=0: p=-position-Vector2(150,150)
 	if w.hit_timer>0: txt("−%d"%w.damage,p.x+46,p.y-36,24,GOLD,0,true,true)
 	draw_arc(p,20,0,TAU,48,Color("0a141aaa"),5,true)
 	draw_arc(p,20,-PI/2,-PI/2+TAU*(1-u.cool/Sim.COOLDOWN[u.kind]),48,color,2.4,true)
@@ -220,17 +226,17 @@ func hud():
 			v=v.rotated(PI/4)
 			draw_line(p+v*30,p+v*40,GOLD,4,true)
 	if w.touch:
-		for pair in [[w.STICK,103.],[w.FIRE,85.],[w.SCOPE,57.],[w.SKILL,57.],[w.PAUSE,43.]]:
+		for pair in [[w.stick_center,103.],[w.fire_center,85.],[w.scope_center,57.],[w.skill_center,57.],[w.pause_center,43.]]:
 			draw_circle(pair[0],pair[1],Color("0a141aaa"))
 			draw_arc(pair[0],pair[1],0,TAU,64,Color("ffffffe0"),3,true)
-		draw_circle(w.STICK+w.stick*72,40,Color("d9eeeebf"))
-		box(w.PAUSE.x-13,w.PAUSE.y-16,9,32,CREAM)
-		box(w.PAUSE.x+4,w.PAUSE.y-16,9,32,CREAM)
-		txt(loc("ОГОНЬ"),w.FIRE.x,w.FIRE.y+9,28,GOLD if u.cool<=0 else DIM,1,true)
-		txt(skill,w.SKILL.x,w.SKILL.y+(7 if eta<=0 else -3),16,accent,1,true)
-		if eta>0: txt("%.1f"%eta,w.SKILL.x,w.SKILL.y+22,18,accent,1,true)
-		txt(loc("ЗУМ"),w.SCOPE.x,w.SCOPE.y+8,22,CYAN if w.zoom else CREAM,1,true)
-		draw_set_transform(Vector2(102,-636))
+		draw_circle(w.stick_center+w.stick*72,40,Color("d9eeeebf"))
+		box(w.pause_center.x-13,w.pause_center.y-16,9,32,CREAM)
+		box(w.pause_center.x+4,w.pause_center.y-16,9,32,CREAM)
+		txt(loc("ОГОНЬ"),w.fire_center.x,w.fire_center.y+9,28,GOLD if u.cool<=0 else DIM,1,true)
+		txt(skill,w.skill_center.x,w.skill_center.y+(7 if eta<=0 else -3),16,accent,1,true)
+		if eta>0: txt("%.1f"%eta,w.skill_center.x,w.skill_center.y+22,18,accent,1,true)
+		txt(loc("ЗУМ"),w.scope_center.x,w.scope_center.y+8,22,CYAN if w.zoom else CREAM,1,true)
+		draw_set_transform(Vector2(102,-636)-edge)
 	box(33,667,315,112,PLATE)
 	box(33,667,4,112,CYAN)
 	txt(loc(Sim.TYPES[u.kind]).to_upper(),56,706,24,CREAM,0,true)
@@ -242,7 +248,7 @@ func hud():
 	draw_set_transform(Vector2.ZERO)
 	if w.touch:
 		if s.clock<8: txt(loc("Проведите пальцем для обзора"),720,761,23,CREAM,1,true,true)
-		draw_set_transform(Vector2(0,-536))
+		draw_set_transform(Vector2(edge.x,-536-edge.y))
 	elif s.clock<14:
 		txt(loc("WASD   Ход      Мышь   Обзор      ЛКМ   Огонь      ПКМ   Зум      Esc   Пауза"),753,769,17,CREAM,1,true,true)
 	var ctr=Vector2(1299,669)

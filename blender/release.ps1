@@ -1,4 +1,4 @@
-param([switch]$Tests,[switch]$InitSigning)
+param([switch]$Tests,[switch]$InitSigning,[switch]$WebOnly)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
 $gd = Join-Path ([Environment]::GetFolderPath("Desktop")) "Godot_v4.8-stable_win64.exe"
@@ -24,12 +24,16 @@ if ($Tests) {
     Get-ChildItem renders/game/*.png | Where-Object Name -ne '08_result.png' | Copy-Item -Destination renders/touch/
     Invoke-ValleyGodot 'preview_win' '--quit-after 560 -- --autotest'
 }
-Invoke-ValleyGodot 'publish_win' '--headless --export-release "Windows Desktop" build/windows/Tanchiki.exe'
+if (!$WebOnly) {
+    Invoke-ValleyGodot 'publish_win' '--headless --export-release "Windows Desktop" build/windows/Tanchiki.exe'
+}
 Invoke-ValleyGodot 'publish_web' '--headless --export-release Web build/web/index.html'
 $html=(Resolve-Path build/web/index.html).Path
 $skin=Get-Content -Raw -Encoding UTF8 blender/web_skin.html
 $page=[IO.File]::ReadAllText($html) -replace '<title>.*?</title>', '<title>Tanchiki - Amber Valley</title>'
+$page=$page.Replace('initial-scale=1.0"', 'initial-scale=1.0, viewport-fit=cover"')
 [IO.File]::WriteAllText($html,$page.Replace('</head>',"$skin</head>"))
+if ($WebOnly) { return }
 try {
     if (!(Test-Path $sign)) {
         if (!$InitSigning -or (Test-Path $secret)) { throw 'Signing identity missing' }
