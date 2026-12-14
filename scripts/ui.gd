@@ -74,7 +74,6 @@ func _draw():
 func title():
 	button("lang","ENGLISH" if w.russian else "РУССКИЙ",1224,38,172,54)
 	draw_texture_rect(grad,Rect2(-position.x,-position.y,855+position.x,810+2*position.y),false)
-	txt("Music   /   Suno" if not w.russian else "Музыка   /   Suno",1396,765,16,CREAM,2,true,true)
 	box(65,68,34,4,GOLD)
 	txt(loc("Я Н Т А Р Н А Я   Д О Л И Н А"),113,77,18,GOLD,0,true)
 	txt(loc("ТАНЧИКИ"),58,175,97 if w.russian else 91,CREAM,0,true)
