@@ -31,6 +31,9 @@ var received = 0
 var wait_started = 0
 var countdown = 2.
 var error = ""
+# No player within a few seconds: a bot takes the rival seat, shown as an opponent.
+var fake = false
+var bot_wait = 5000
 
 static func idle(look):
 	return {gas=0.,turn=0.,look=look,fire=false,skill=false}
@@ -38,6 +41,7 @@ static func idle(look):
 func search(selected):
 	kind=selected
 	wait_started=Time.get_ticks_msec()
+	bot_wait=randi_range(4000,6000)
 	_connect_room(queue,"queue")
 
 func _connect_room(room,stage):
@@ -61,6 +65,16 @@ func close():
 		socket.close()
 		socket=null
 	phase="idle"
+
+# Leaves the relay and plays the match locally: the rival tank is driven by the AI.
+func substitute():
+	close()
+	fake=true
+	host=true
+	opponent=randi()%3
+	countdown=2.
+	last_packet=Time.get_ticks_msec()
+	phase="playing"
 
 func fail(reason):
 	close()
@@ -209,6 +223,7 @@ func send_controls(input):
 		last_cmd=cmd
 
 func publish(sim):
+	if fake: return
 	var now=Time.get_ticks_msec()
 	codec.collect(sim)
 	if now<next_send and sim.winner<0: return

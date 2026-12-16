@@ -12,7 +12,7 @@
 
 ![Godot 4.8](https://img.shields.io/badge/Godot-4.8-478CBF?logo=godotengine&logoColor=white)
 ![Blender 5.2](https://img.shields.io/badge/Blender-5.2-F5792A?logo=blender&logoColor=white)
-![Версия 1.2.2](https://img.shields.io/badge/версия-1.2.2-blue)
+![Версия 1.2.3](https://img.shields.io/badge/версия-1.2.3-blue)
 ![EN / RU](https://img.shields.io/badge/язык-EN_%2F_RU-lightgrey)
 
 <img src="store/play/feature.png" width="100%" alt="Мельница в Янтарной долине">
@@ -146,7 +146,7 @@
 </details>
 
 <details>
-<summary><b>Релиз 1.2.2</b></summary>
+<summary><b>Релиз 1.2.3</b></summary>
 
 Команда `& .\blender\release.ps1 -Tests` из корня проекта собирает Windows x64, Web и подписанный Android ARM64. Ключ подписи `tanchiki.p12` и `tanchiki.credential.xml` лежат в папке `.android` профиля пользователя. Пароль защищён средствами Windows и привязан к этой учётной записи. В сборки и Git ключ не попадает.
 

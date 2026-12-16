@@ -320,6 +320,11 @@ func network_step(dt):
 	net.poll()
 	if state=="queue" and net.phase=="playing":
 		start()
+	elif state=="queue" and not online_test and net.phase in ["queue","failed"] and Time.get_ticks_msec()-net.wait_started>=net.bot_wait:
+		net.substitute()
+		start()
+	# Without a connection the search screen stays until the bot takes the seat.
+	if net.phase=="failed" and state=="queue" and not online_test: return
 	if net.phase=="failed" and state!="end":
 		net_error=net.error
 		state="disconnected"
@@ -335,7 +340,7 @@ func network_step(dt):
 		if net.countdown<=0:
 			accumulator+=dt*(probe.speed if online_test else 1.)
 			while accumulator>=1./60. and sim.winner==-1:
-				advance(cmd,false,net.take_controls())
+				advance(cmd,false,null if net.fake else net.take_controls())
 				accumulator-=1./60.
 			blend=clampf(accumulator*60.,0.,1.)
 		net.publish(sim)

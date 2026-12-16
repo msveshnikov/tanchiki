@@ -10,6 +10,10 @@ How to build, test and play is in README.md; design decisions are in decisions.m
   compare SHA-256 with the local files.
 - The portal card is in /var/www/maxims/index.html (local copy C:\My-progs\Godot\maxims\index.html, not in Git):
   the line `v1.2.x · ≈ 41 MB + engine · EN / RU`.
+- Quick match waits 4–6 s for a real player (duel.gd bot_wait). If none pairs, or the relay is unreachable,
+  duel.gd substitute() leaves the relay and the match runs locally as a host: the rival seat (unit 5) is an AI bot
+  that still shows as «СОПЕРНИК», so the player sees an ordinary online match. Intentional (owner's request).
+  `--net-test` never substitutes.
 - Online relay: wss://maxims.top/village-ws, rooms tanks-v1-quick and tanks-v1-<token>. It logs sessions to
   ~/village-relay/logs/sessions.jsonl on the server.
 
@@ -33,5 +37,6 @@ How to build, test and play is in README.md; design decisions are in decisions.m
 - Declarations: no ads, no accounts, audience 13+, IARC PEGI 7 / ESRB 10+. Data safety: approximate location (country),
   app interactions and a device ID (IP hash). All are optional, encrypted in transit and not shared.
 - 1.2.1 (10201) was sent as the first production release on 2026-12-13, for 178 countries.
-- 1.2.2 (10202, destruction rework) is on the site only; Google Play still has 1.2.1. Its AAB was not built.
+- 1.2.2 (10202, destruction rework) and 1.2.3 (10203, bot seat in quick match, new title screen) are on the site
+  only; Google Play still has 1.2.1. Their AABs were not built.
   Updates: a new AAB with a higher version code, then a production release with en-US/ru-RU notes.

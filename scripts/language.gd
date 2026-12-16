@@ -123,5 +123,13 @@ const EN = {
 	"ВЫ": "YOU",
 	"Начало через %d": "Starting in %d",
 	"Связь прерывается…": "Connection unstable…",
+	"ЯНТАРНАЯ ДОЛИНА": "AMBER VALLEY",
+	"Захват точек  •  5 на 5": "Domination  •  5 vs 5",
+	"Онлайн  •  5 на 5": "Online  •  5 vs 5",
+	"Лёгкий": "Light",
+	"Средний": "Medium",
+	"Тяжёлый": "Heavy",
+	"НАВЫК": "SKILL",
+	"Победы %d  •  Матчи %d": "Wins %d  •  Matches %d",
 	"ВЫЙТИ ИЗ БОЯ": "LEAVE MATCH"
 }

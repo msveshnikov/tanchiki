@@ -72,38 +72,68 @@ func _draw():
 	mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND if pick(get_local_mouse_position())!="" else Control.CURSOR_ARROW
 
 func title():
-	button("lang","ENGLISH" if w.russian else "РУССКИЙ",1224,38,172,54)
-	draw_texture_rect(grad,Rect2(-position.x,-position.y,855+position.x,810+2*position.y),false)
-	box(65,68,34,4,GOLD)
-	txt(loc("Я Н Т А Р Н А Я   Д О Л И Н А"),113,77,18,GOLD,0,true)
-	txt(loc("ТАНЧИКИ"),58,175,97 if w.russian else 91,CREAM,0,true)
-	txt(loc("Захват точек    /    5 на 5"),67,218,21,DIM)
-	txt(loc("Онлайн   •   У каждого игрока 4 бота в команде"),67,254,17,CYAN)
-	txt(loc("ВЫБЕРИТЕ МАШИНУ"),67,309,17,GOLD,0,true)
+	var top=-position.y
+	var bottom=810+position.y
+	# A slanted ink panel with an amber seam: the valley stays visible behind the tank.
+	draw_colored_polygon(PackedVector2Array([Vector2(-position.x,top),Vector2(612,top),Vector2(548,bottom),Vector2(-position.x,bottom)]),Color("0a1418e8"))
+	draw_line(Vector2(612,top),Vector2(548,bottom),GOLD,3,true)
+	var tag=loc("ЯНТАРНАЯ ДОЛИНА")
+	var tag_w=bold.get_string_size(tag,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x+28
+	box(62,46,tag_w,30,GOLD)
+	txt(tag,76,67,17,INK,0,true)
+	txt(loc("ТАНЧИКИ"),56,156,104 if w.russian else 96,CREAM,0,true,true)
+	txt(loc("Захват точек  •  5 на 5"),64,196,20,DIM)
+	var mouse=get_local_mouse_position()
 	for i in 3:
-		var x=66+i*155
-		var r=Rect2(x,330,147,55)
+		var r=Rect2(62,224+i*64,452,56)
 		buttons[str(i)]=r
-		draw_rect(r,Color("38484b") if i==w.choice or r.has_point(get_local_mouse_position()) else Color("16282fed"))
-		if i==w.choice: box(x,382,147,3,CYAN)
-		txt(i+1,x+13,365,16,CYAN if i==w.choice else DIM,0,true)
-		txt(loc(Sim.TYPES[i]),x+37,365,21,CREAM,0,true)
+		var on=i==w.choice
+		draw_rect(r,CREAM if on else (Color("233841") if r.has_point(mouse) else Color("14242bd9")))
+		box(62,r.position.y,7,56,GOLD if on else Color("3a4b51"))
+		box(84,r.position.y+12,32,32,GOLD if on else Color("0a1418"))
+		txt(i+1,100,r.position.y+35,18,INK if on else DIM,1,true)
+		txt(loc(Sim.TYPES[i]),134,r.position.y+37,24,INK if on else CREAM,0,true)
+		txt(loc(["Лёгкий","Средний","Тяжёлый"][i]),496,r.position.y+35,16,Color("5a4a2e") if on else DIM,2)
 	var k=w.choice
-	txt([loc("Лёгкий  /  Скорость и манёвренность"),loc("Средний  /  Баланс скорости и силы"),loc("Тяжёлый  /  Мощные залпы")][k],67,429,21,CREAM,0,true)
 	var values=[Sim.HEALTH[k],Sim.SPEED[k],Sim.POWER[k]]
 	for i in 3:
-		var y=473+i*38
-		txt([loc("Прочность"),loc("Скорость"),loc("Урон")][i],67,y,18,DIM)
-		box(212,y-11,245,6,Color("4a5355"))
-		box(212,y-11,245*float(values[i])/[290.,15.,43.][i],6,CYAN)
-		txt(int(values[i]),516,y,19,CREAM,2,true)
-	txt([loc("Рывок   •   Ускорение на 4,5 с"),loc("Темп   •   Быстрая перезарядка на 5 с"),loc("Щит   •   На 68% меньше урона на 4 с")][k],67,585,17,GOLD,0,true)
-	button("play",loc("С БОТАМИ")+("" if w.touch else "  /  Enter"),66,603,184,64)
-	button("quick",loc("БЫСТРЫЙ БОЙ")+("" if w.touch else "  /  Q"),259,603,263,64,true)
-	if OS.has_feature("web"): button("music",loc("МУЗЫКА ")+("+" if w.sound.songs else "−"),378,687,144,46)
-	else: button("exit",loc("ВЫХОД"),378,687,144,46)
-	txt(loc("Победы   %d     /     Матчи   %d") % [w.won,w.launched],67,717,17,DIM)
-	txt(loc("Ход слева   •   Обзор свайпом   •   Огонь справа") if w.touch else loc("F11   Полный экран      •      M   Музыка"),67,758,16,DIM)
+		var y=443+i*32
+		txt([loc("Прочность"),loc("Скорость"),loc("Урон")][i],64,y,17,DIM)
+		var filled=roundi(10.*float(values[i])/[290.,15.,43.][i])
+		for j in 10: box(196+j*25,y-13,20,12,GOLD if j<filled else Color("2c3b40"))
+		txt(int(values[i]),514,y,18,CREAM,2,true)
+	box(64,526,62,22,Color("2c3b40"))
+	txt(loc("НАВЫК"),95,543,13,GOLD,1,true)
+	txt([loc("Рывок   •   Ускорение на 4,5 с"),loc("Темп   •   Быстрая перезарядка на 5 с"),loc("Щит   •   На 68% меньше урона на 4 с")][k],138,543,16,CREAM)
+	# Quick match: the big amber slab with a key cap; the rest are quieter.
+	var q=Rect2(62,570,452,82)
+	buttons["quick"]=q
+	var hot=q.has_point(mouse)
+	draw_rect(q,Color("ffd27a") if hot else GOLD)
+	box(62,646,452,6,Color("c98a2a"))
+	txt(loc("БЫСТРЫЙ БОЙ"),86,612,30,INK,0,true)
+	txt(loc("Онлайн  •  5 на 5"),87,635,15,Color("5a3f12"))
+	if not w.touch: keycap("Q",470,592,INK,GOLD)
+	small_button("play",loc("С БОТАМИ"),62,664,220,54,"Enter")
+	if OS.has_feature("web"): small_button("music",loc("МУЗЫКА ")+("+" if w.sound.songs else "−"),294,664,220,54,"M")
+	else: small_button("exit",loc("ВЫХОД"),294,664,220,54,"")
+	txt(loc("Победы %d  •  Матчи %d") % [w.won,w.launched],64,748,16,DIM)
+	txt(loc("Ход слева   •   Обзор свайпом   •   Огонь справа") if w.touch else loc("F11   Полный экран      •      M   Музыка"),64,776,14,Color("8d9a9c"))
+	small_button("lang","ENGLISH" if w.russian else "РУССКИЙ",1236,40,160,50,"")
+
+func keycap(label,x,y,fg,bg):
+	draw_rect(Rect2(x-1,y-1,30,30),fg,false,2)
+	txt(label,x+14,y+21,16,fg,1,true)
+
+func small_button(key,label,x,y,a,h,hint):
+	var r=Rect2(x,y,a,h)
+	buttons[key]=r
+	var over=r.has_point(get_local_mouse_position())
+	draw_rect(r,Color("2a3c44") if over else Color("14242bf0"))
+	draw_rect(r,GOLD if over else Color("3e5157"),false,2)
+	var shown=hint!="" and not w.touch
+	txt(label,x+(a-(40 if shown else 0))/2.,y+h*.5+7,18,CREAM,1,true)
+	if shown: txt(hint,x+a-16,y+h*.5+6,13,DIM,2,true)
 
 func matchmaking():
 	box(-position.x,-position.y,1440+2*position.x,810+2*position.y,Color("0611179a"))
@@ -218,7 +248,7 @@ func hud():
 		if z.contested: draw_rect(Rect2(x-27,83,54,34),GOLD,false,2)
 	if w.net and w.net.countdown>0:
 		txt(loc("Начало через %d")%ceili(w.net.countdown),720,217,34,GOLD,1,true,true)
-	elif w.net and Time.get_ticks_msec()-w.net.last_packet>1400:
+	elif w.net and not w.net.fake and Time.get_ticks_msec()-w.net.last_packet>1400:
 		txt(loc("Связь прерывается…"),720,185,20,GOLD,1,true,true)
 	if u.hp<=0:
 		box(488,298,464,88,PLATE)
