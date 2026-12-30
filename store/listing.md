@@ -69,3 +69,12 @@ Full:
 • Русский и английский языки
 
 Что нового (1.2.1): танк едет туда, куда смотрит камера; плавнее движение; щиты видны на машинах; боты умнее.
+
+## Release notes 1.2.3 (10203)
+
+<en-US>
+Houses collapse wall by wall and their ruins burn. A destroyed tank blows apart and its turret flies off. A new title screen. A quick match now always starts: if no rival joins, a bot takes the seat.
+</en-US>
+<ru-RU>
+Дома рушатся стена за стеной, а руины горят. Подбитый танк разлетается на части, башню срывает взрывом. Новый титульный экран. Быстрый матч теперь начинается всегда: если соперник не нашёлся, его место занимает бот.
+</ru-RU>

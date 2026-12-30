@@ -23,7 +23,7 @@ How to build, test and play is in README.md; design decisions are in decisions.m
    Android presets (version code + name). Version code = 1MMmp (1.2.1 → 10201).
 2. `& .\blender\release.ps1 -Tests` builds Windows, Web and the signed APK.
 3. Google Play AAB: export preset «Android Play» to build/play/Tanchiki.aab with the same key. The key is
-   ~/.android/tanchiki.p12 (alias tanchiki); its password is DPAPI-protected in ~/.android/tanchiki.credential.xml.
+   C:/My-progs/Android/keys/tanchiki.p12 (alias tanchiki); its password is DPAPI-protected in C:/My-progs/Android/keys/tanchiki.credential.xml.
    Pass it through GODOT_ANDROID_KEYSTORE_RELEASE_PATH/_USER/_PASSWORD and clear them afterwards. The Gradle daemon
    keeps the export command waiting after the AAB is written: run `android/build/gradlew --stop` (JAVA_HOME = JDK 17).
    The Gradle template android/ is gitignored and comes from export_templates/4.8.stable/android_source.zip.
@@ -38,5 +38,5 @@ How to build, test and play is in README.md; design decisions are in decisions.m
   app interactions and a device ID (IP hash). All are optional, encrypted in transit and not shared.
 - 1.2.1 (10201) was sent as the first production release on 2026-12-13, for 178 countries.
 - 1.2.2 (10202, destruction rework) and 1.2.3 (10203, bot seat in quick match, new title screen) are on the site
-  only; Google Play still has 1.2.1. Their AABs were not built.
+  first; 1.2.3 (10203) was sent to Google Play for review on 2026-12-30 (production, 100 %, notes in store/listing.md).
   Updates: a new AAB with a higher version code, then a production release with en-US/ru-RU notes.

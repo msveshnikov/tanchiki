@@ -1,11 +1,11 @@
 param([switch]$Tests,[switch]$InitSigning,[switch]$WebOnly)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
-$gd = Join-Path ([Environment]::GetFolderPath("Desktop")) "Godot_v4.8-stable_win64.exe"
+$gd = "C:\My-progs\Godot\Godot_v4.8-stable_win64.exe"
 $jdk = 'C:\Program Files\Microsoft\jdk-17.0.7.7-hotspot\bin'
 $tools = (Get-ChildItem (Join-Path $HOME 'AppData\Local\Android\Sdk\build-tools') -Directory | Sort-Object { [version]$_.Name } | Select-Object -Last 1).FullName
-$sign = Join-Path $HOME '.android\tanchiki.p12'
-$secret = Join-Path $HOME '.android\tanchiki.credential.xml'
+$sign = 'C:\My-progs\Android\keys\tanchiki.p12'
+$secret = 'C:\My-progs\Android\keys\tanchiki.credential.xml'
 New-Item -ItemType Directory -Force -Path build/web,build/android,build/windows,renders/game,renders/touch | Out-Null
 if (!(Test-Path build/.gdignore)) { New-Item -ItemType File -Path build/.gdignore | Out-Null }
 function Invoke-ValleyGodot([string]$Label,[string]$Options) {

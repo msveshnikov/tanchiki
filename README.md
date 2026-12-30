@@ -148,7 +148,7 @@
 <details>
 <summary><b>Релиз 1.2.3</b></summary>
 
-Команда `& .\blender\release.ps1 -Tests` из корня проекта собирает Windows x64, Web и подписанный Android ARM64. Ключ подписи `tanchiki.p12` и `tanchiki.credential.xml` лежат в папке `.android` профиля пользователя. Пароль защищён средствами Windows и привязан к этой учётной записи. В сборки и Git ключ не попадает.
+Команда `& .\blender\release.ps1 -Tests` из корня проекта собирает Windows x64, Web и подписанный Android ARM64. Ключ подписи `tanchiki.p12` и `tanchiki.credential.xml` лежат в папке `C:\My-progs\Android\keys`. Пароль защищён средствами Windows и привязан к этой учётной записи. В сборки и Git ключ не попадает.
 
 - `build/web/index.html`: WebAssembly без потоков и WebGL 2, нужен веб-сервер. Отдельная сборка Web: `& .\blender\release.ps1 -WebOnly`, затем `node blender/test_fullscreen.cjs`.
 - `build/android/Tanchiki.apk`: ARM64, Android 7 и новее, пакет `com.maxsoft.tanchiki`.
@@ -165,7 +165,7 @@
 
 ```powershell
 $bl = 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe'
-$gd = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Godot_v4.8-stable_win64.exe'
+$gd = 'C:\My-progs\Godot\Godot_v4.8-stable_win64.exe'
 & $bl -b -t 2 --factory-startup --python-exit-code 1 -P blender/scripts/build_landscape.py
 & $bl -b -t 2 --factory-startup --python-exit-code 1 -P blender/scripts/build_village.py
 & $bl -b -t 2 --factory-startup --python-exit-code 1 -P blender/scripts/build_vehicles.py
